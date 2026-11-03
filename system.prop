@@ -1,0 +1,30 @@
+# 由原厂 odm/build.prop、my_manifest/build.prop 提取（OPD2101_14.0.0.1801）
+ro.product.first_api_level=30
+ro.vendor.product.oem=OPD2101
+ro.vendor.product.device.oem=OP5223
+ro.vendor.oplus.market.name=OPPO Pad
+ro.build.device_family=OPSM8250
+ro.soc.manufacturer=Qualcomm
+ro.soc.model=SM8250
+ro.build.characteristics=tablet,nosdcard
+
+# 无线：Qualcomm qca6390 (WCN3990 派生)
+ro.vendor.oplus.wlan.ko=/vendor/lib/modules/qca_cld3_qca6390.ko
+
+# 存储 / 内存回收
+persist.sys.oplus.nandswap=true
+persist.sys.oplus.nandswap.condition=true
+ro.sys.reserve.integrate=true
+
+# 显示
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.has_HDR_display=true
+ro.surface_flinger.use_color_management=true
+ro.surface_flinger.wcg_composition_dataspace=143261696
+ro.surface_flinger.protected_contents=true
+ro.surface_flinger.set_touch_timer_ms=0
+ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+ro.surface_flinger.max_frame_buffer_acquired_buffers=3
+
+# 网络
+persist.radio.multisim.config=dsds

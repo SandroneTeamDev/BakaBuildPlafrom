@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- 例：原厂私有应用需要的特权权限，按需补充 -->
+    <privapp-permissions package="com.oplus.camera">
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,8 @@
+# 原厂 odm/build.prop 中需要保留的身份属性（OPD2101_11_C.01）
+ro.vendor.product.oem=OPD2101
+ro.vendor.product.device.oem=OP5223
+ro.vendor.oplus.market.name=OPPO Pad
+ro.separate.soft=21027
+ro.build.device_family=OPSM8250
+ro.vendor.oplus.wlan.ko=/vendor/lib/modules/qca_cld3_qca6390.ko
+ro.commonsoft.ota=OP5223
