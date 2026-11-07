@@ -38,6 +38,7 @@
 #include <linux/seq_file.h>
 #include <linux/compat.h>
 #include <linux/rculist.h>
+#include <linux/time.h>
 #include <net/busy_poll.h>
 
 #include <trace/hooks/fs.h>
@@ -2409,6 +2410,55 @@ SYSCALL_DEFINE6(epoll_pwait, int, epfd, struct epoll_event __user *, events,
 	return error;
 }
 
+
+/*
+ * epoll_pwait2 backport (upstream Linux 5.11 syscall, ported to 5.10).
+ *
+ * 5.10's ep_poll() only understands a millisecond-granularity int timeout, so
+ * the nanosecond __kernel_timespec supplied by userspace is converted to
+ * milliseconds. The conversion rounds UP on purpose: truncating a sub-ms
+ * timeout to 0 would turn a blocking wait into a busy loop.
+ */
+static int ep_ts_to_ms(const struct timespec64 *ts)
+{
+	s64 ms;
+
+	if (!ts)
+		return -1;	/* NULL == wait forever */
+	if (ts->tv_sec < 0 || (ts->tv_sec == 0 && ts->tv_nsec < 0))
+		return -EINVAL;
+	if (ts->tv_sec >= (s64)INT_MAX / 1000)
+		return INT_MAX;
+
+	ms = ts->tv_sec * 1000 + DIV_ROUND_UP((s64)ts->tv_nsec, NSEC_PER_MSEC);
+	return ms > INT_MAX ? INT_MAX : (int)ms;
+}
+
+SYSCALL_DEFINE6(epoll_pwait2, int, epfd, struct epoll_event __user *, events,
+		int, maxevents, const struct __kernel_timespec __user *, timeout,
+		const sigset_t __user *, sigmask, size_t, sigsetsize)
+{
+	struct timespec64 ts;
+	int error, timeout_ms = -1;
+
+	if (timeout) {
+		if (get_timespec64(&ts, timeout))
+			return -EFAULT;
+		timeout_ms = ep_ts_to_ms(&ts);
+		if (timeout_ms < 0)
+			return timeout_ms;
+	}
+
+	error = set_user_sigmask(sigmask, sigsetsize);
+	if (error)
+		return error;
+
+	error = do_epoll_wait(epfd, events, maxevents, timeout_ms);
+	restore_saved_sigmask_unless(error == -EINTR);
+
+	return error;
+}
+
 #ifdef CONFIG_COMPAT
 COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
 			struct epoll_event __user *, events,
@@ -2430,6 +2480,36 @@ COMPAT_SYSCALL_DEFINE6(epoll_pwait, int, epfd,
 	restore_saved_sigmask_unless(err == -EINTR);
 
 	return err;
+}
+#endif
+
+
+#ifdef CONFIG_COMPAT
+COMPAT_SYSCALL_DEFINE6(epoll_pwait2, int, epfd,
+		struct epoll_event __user *, events, int, maxevents,
+		const struct __kernel_timespec __user *, timeout,
+		const compat_sigset_t __user *, sigmask,
+		compat_size_t, sigsetsize)
+{
+	struct timespec64 ts;
+	int error, timeout_ms = -1;
+
+	if (timeout) {
+		if (get_timespec64(&ts, timeout))
+			return -EFAULT;
+		timeout_ms = ep_ts_to_ms(&ts);
+		if (timeout_ms < 0)
+			return timeout_ms;
+	}
+
+	error = set_compat_user_sigmask(sigmask, sigsetsize);
+	if (error)
+		return error;
+
+	error = do_epoll_wait(epfd, events, maxevents, timeout_ms);
+	restore_saved_sigmask_unless(error == -EINTR);
+
+	return error;
 }
 #endif
 

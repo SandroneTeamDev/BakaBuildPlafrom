@@ -4508,6 +4508,9 @@ void v4l2_ctrl_request_complete(struct media_request *req,
 	if (!obj) {
 		int ret;
 
+		if (!main_hdl->lock)
+			return;
+
 		/* Create a new request so the driver can return controls */
 		hdl = kzalloc(sizeof(*hdl), GFP_KERNEL);
 		if (!hdl)
