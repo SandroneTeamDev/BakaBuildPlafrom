@@ -4,6 +4,10 @@
 #       ColorOS Kernel Build Kernel       #
 #                                         #
 #=========================================#
+# Toolchain and build output live OUTSIDE the source tree:
+#   toolchain dir : TOOLCHAIN_DIR (default: $HOME/toolchains)
+#   build output  : OUT_DIR       (default: $HOME/build_out)
+# Override: TOOLCHAIN_DIR=/x OUT_DIR=/y ./build_kernel.sh -b
 
 set -e
 
@@ -11,23 +15,46 @@ set -e
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 info() { echo -e "${GREEN}[INFO]${NC} $1"; }
 warn() { echo -e "${YELLOW}[WARN]${NC} $1"; }
 error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
 
-# ---------- Help----------
+# ---------- Paths ----------
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$REPO_ROOT"
+
+TOOLCHAIN_DIR="${TOOLCHAIN_DIR:-$HOME/toolchains}"
+OUT_DIR="${OUT_DIR:-$HOME/build_out}"
+CLANG_DIR="$TOOLCHAIN_DIR/clang"
+GCC32_DIR="$TOOLCHAIN_DIR/gcc_32"
+GCC64_DIR="$TOOLCHAIN_DIR/gcc_64"
+
+# Safety: refuse wiping/creating dangerous paths via OUT_DIR
+case "$OUT_DIR" in
+    "/"|"$HOME"|"$HOME/"|"$REPO_ROOT"|"$REPO_ROOT/"|"$TOOLCHAIN_DIR"|"$TOOLCHAIN_DIR/")
+        error "Unsafe OUT_DIR: $OUT_DIR"
+        ;;
+esac
+mkdir -p "$TOOLCHAIN_DIR" "$OUT_DIR"
+
+# ---------- Help ----------
 usage() {
     cat << EOF
 Usage: $0 [Option]
 
 Option Descriptions (Choose one of the three; options cannot be used simultaneously):
-  -g, --get      Get Toolchain
-  -b, --build    Skipped get toolchain and build kernel directly
+  -g, --get      Get Toolchain (into $TOOLCHAIN_DIR)
+  -b, --build    Build kernel (output in $OUT_DIR)
   -p, --package  Pack boot.img (make_boot.sh, magiskboot)
   -a, --all      All steps have been completed
-  -i, --incremental Keep out/ and only rebuild changed files (faster)
+  -i, --incremental Keep $OUT_DIR and only rebuild changed files (faster)
   -h, --help     Show this help message
+
+Env overrides:
+  TOOLCHAIN_DIR  (default: $HOME/toolchains)
+  OUT_DIR        (default: $HOME/build_out)
 
 Example:
   $0 --get
@@ -48,36 +75,14 @@ ACTION=""
 
 while true; do
     case "$1" in
-        -g|--get)
-            ACTION="get"
-            shift
-            ;;
-        -b|--build)
-            ACTION="build"
-            shift
-            ;;
-        -p|--package)
-            ACTION="package"
-            shift
-            ;;
-        -a|--all)
-            ACTION="all"
-            shift
-            ;;
-        -i|--incremental)
-            INC=1
-            shift
-            ;;
-        -h|--help)
-            usage
-            ;;
-        --)
-            shift
-            break
-            ;;
-        *)
-            error "Unknown Option: $1"
-            ;;
+        -g|--get)      ACTION="get";     shift ;;
+        -b|--build)    ACTION="build";   shift ;;
+        -p|--package)  ACTION="package"; shift ;;
+        -a|--all)      ACTION="all";     shift ;;
+        -i|--incremental) INC=1;         shift ;;
+        -h|--help)     usage ;;
+        --)            shift; break ;;
+        *)             error "Unknown Option: $1" ;;
     esac
 done
 
@@ -91,12 +96,7 @@ fi
 
 do_get() {
     info "=== Execution Mode: Get Toolchain ==="
-    if [ -d "build_toolchain" ]; then
-        info "Detect folder exsited, Skip."
-    else
-        mkdir -p build_toolchain
-        info "Created folder."
-    fi
+    info "Toolchain directory: $TOOLCHAIN_DIR"
 
     missing=()
     for cmd in curl git ccache 7za pahole; do
@@ -104,42 +104,46 @@ do_get() {
             missing+=("$cmd")
         fi
     done
-
     if [ ${#missing[@]} -ne 0 ]; then
-        error "Error the package not installed：${missing[*]}"
-        exit 1
+        error "Error the package not installed: ${missing[*]}"
     fi
     info "All packages installed, Skip."
 
-    # 实际使用的工具链在 ../clang/bin (见 do_build 中 TOOLCHAIN_BIN), 存在则跳过全部下载
-    if [ -f "../clang/bin/clang" ] && [ -f "../clang/bin/aarch64-linux-gnu-ar" ]; then
-        info "Detect toolchain at ../clang/bin, Skip all downloads."
-        return 0
-    fi
-
-    if [ -f "build_toolchain/clang_ZyC_23/bin/clang" ]; then
+    if [ -f "$CLANG_DIR/bin/clang" ]; then
         info "Detect clang existed, Skip."
     else
-        curl -C - --progress-bar -L "https://github.com/ZyCromerZ/Clang/releases/download/23.0.0git-20260130-release/Clang-23.0.0git-20260130.tar.gz" -o "clang.tar.gz"
-        mkdir clang_ZyC_23
-        tar -C clang_ZyC_23/ -zxf clang.tar.gz
-        rm -f clang.tar.gz
-        info "Get clang successfully."
+        info "Downloading ZyC Clang 23.0.0git ..."
+        TMP=$(mktemp -d "$TOOLCHAIN_DIR/.clang_tmp.XXXXXX")
+        curl -C - --progress-bar -L "https://github.com/ZyCromerZ/Clang/releases/download/23.0.0git-20260130-release/Clang-23.0.0git-20260130.tar.gz" -o "$TMP/clang.tar.gz"
+        mkdir "$TMP/raw"
+        tar -C "$TMP/raw" -zxf "$TMP/clang.tar.gz"
+        # Handle both tarball layouts: with or without a top-level directory
+        if [ -f "$TMP/raw/bin/clang" ]; then
+            mv "$TMP/raw" "$CLANG_DIR"
+        else
+            N=$(find "$TMP/raw" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            if [ "$N" -eq 1 ]; then
+                INNER=$(find "$TMP/raw" -mindepth 1 -maxdepth 1 -type d | head -1)
+                mv "$INNER" "$CLANG_DIR"
+            else
+                rm -rf "$TMP"
+                error "Unknown clang tarball layout, please check manually."
+            fi
+        fi
+        rm -rf "$TMP"
+        info "Get clang successfully -> $CLANG_DIR"
     fi
 
-    if [ -f "build_toolchain/gcc_32/bin/arm-linux-androideabi-ar" ]; then
-        info "Detect GCC 32, Skip."
-    else
-        git clone -b arm32 https://github.com/JackA1ltman/Google-GCC-Android-4.9.git build_toolchain/gcc_32 --depth 1
-        info "Get GCC 32 successfully."
-    fi
-
-    if [ -f "build_toolchain/gcc_64/bin/aarch64-linux-android-ar" ]; then
-        info "Detect GCC 64, Skip."
-    else
-        git clone -b aarch64 https://github.com/JackA1ltman/Google-GCC-Android-4.9.git build_toolchain/gcc_64 --depth 1
-        info "Get GCC 64 successfully."
-    fi
+    for spec in "gcc_32|arm32|bin/arm-linux-androideabi-ar|GCC 32" "gcc_64|aarch64|bin/aarch64-linux-android-ar|GCC 64"; do
+        IFS='|' read -r SUBDIR BRANCH PROBE NAME <<< "$spec"
+        DEST="$TOOLCHAIN_DIR/$SUBDIR"
+        if [ -f "$DEST/$PROBE" ]; then
+            info "Detect $NAME existed, Skip."
+        else
+            git clone -b "$BRANCH" https://github.com/JackA1ltman/Google-GCC-Android-4.9.git "$DEST" --depth 1
+            info "Get $NAME successfully -> $DEST"
+        fi
+    done
 }
 
 do_build() {
@@ -152,24 +156,21 @@ do_build() {
         BUILD_DEVICE="oneplus"
     fi
 
-    # 工具链在 ../clang/bin 下
-    TOOLCHAIN_BIN="$PWD/../clang/bin"
-    export PATH=$TOOLCHAIN_BIN:$PATH
+    TOOLCHAIN_BIN="$CLANG_DIR/bin"
+    export PATH="$TOOLCHAIN_BIN:$GCC64_DIR/bin:$GCC32_DIR/bin:$PATH"
 
     if [ ! -f "$TOOLCHAIN_BIN/clang" ] || [ ! -f "$TOOLCHAIN_BIN/aarch64-linux-gnu-ar" ]; then
-        error "Build toolchain not found at $TOOLCHAIN_BIN"
-        exit 1
+        error "Build toolchain not found at $TOOLCHAIN_BIN. Run '$0 --get' first."
     fi
 
-    # 增量编译: INC=1 时保留 out/, 只重编受影响的文件(秒级~分钟级)
-    # 默认清空重编(安全, 但耗时十几分钟)
-    if [ -d "out" ]; then
-        if [ "$INC" = "1" ]; then
-            info "=== 增量编译模式: 保留 out/ ==="
-        else
-            info "=== 全量编译模式: 清空 out/ ==="
-            rm -rf out
-        fi
+    # Incremental (-i): keep output dir, rebuild only changed files
+    # Default: wipe output dir (safe, takes ~10+ minutes)
+    if [ "$INC" = "1" ]; then
+        info "=== Incremental mode: keep $OUT_DIR ==="
+    else
+        info "=== Full mode: wipe $OUT_DIR ==="
+        rm -rf "${OUT_DIR:?}"
+        mkdir -p "$OUT_DIR"
     fi
 
     CROSS_FLAGS="CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-"
@@ -177,70 +178,54 @@ do_build() {
     if [ "$BUILD_DEVICE_NAME" == "oppo" ]; then
         info "=== Selected: OPPO ==="
 
-        make ARCH=arm64 O=out CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
+        make ARCH=arm64 O="$OUT_DIR" CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
 
-        ./scripts/config --file out/.config --disable STMVL53L1
+        ./scripts/config --file "$OUT_DIR/.config" --disable STMVL53L1
 
         # Unicode bypass fix
-        ./scripts/config --file out/.config --enable CONFIG_UNICODE
+        ./scripts/config --file "$OUT_DIR/.config" --enable CONFIG_UNICODE
 
-
-        make ARCH=arm64 O=out CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
+        make ARCH=arm64 O="$OUT_DIR" CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
     elif [ "$BUILD_DEVICE_NAME" == "fx2series" ]; then
         info "=== Selected: OPPO Find X2 Series ==="
 
-        make ARCH=arm64 O=out CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
+        make ARCH=arm64 O="$OUT_DIR" CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
 
         # Unicode bypass fix
-        ./scripts/config --file out/.config --enable CONFIG_UNICODE
+        ./scripts/config --file "$OUT_DIR/.config" --enable CONFIG_UNICODE
 
-
-        make ARCH=arm64 O=out CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
+        make ARCH=arm64 O="$OUT_DIR" CC=clang LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
     else
         info "=== Selected: OnePlus ==="
 
-        make ARCH=arm64 O=out CC=clang BRAND_SHOW_FLAG=oneplus LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
+        make ARCH=arm64 O="$OUT_DIR" CC=clang BRAND_SHOW_FLAG=oneplus LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS vendor/kona-perf_defconfig $BUILD_DEVICE.config
 
         # Unicode bypass fix
-        ./scripts/config --file out/.config --enable CONFIG_UNICODE
+        ./scripts/config --file "$OUT_DIR/.config" --enable CONFIG_UNICODE
 
-
-        make ARCH=arm64 O=out CC=clang BRAND_SHOW_FLAG=oneplus LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
+        make ARCH=arm64 O="$OUT_DIR" CC=clang BRAND_SHOW_FLAG=oneplus LD=ld.lld CLANG_TRIPLE=aarch64-linux-gnu- $CROSS_FLAGS -j$(nproc --all)
     fi
 }
 
 do_package() {
     info "=== Execution Mode: make_boot.sh (magiskboot) ==="
-    IMG="out/arch/arm64/boot/Image"
+    IMG="$OUT_DIR/arch/arm64/boot/Image"
     if [ -f "$IMG" ]; then
-        chmod +x make_boot.sh
-        ./make_boot.sh "$IMG" "" "${BUILD_DEVICE:-oppo}_kona_$(date +%s).img"
+        chmod +x "$SCRIPT_DIR/make_boot.sh"
+        "$SCRIPT_DIR/make_boot.sh" "$IMG" "" "$OUT_DIR/${BUILD_DEVICE:-oppo}_kona_$(date +%s).img"
         info "Packed boot.img"
     else
         error "Could not found $IMG. Please build kernel."
-        exit 1
     fi
 }
 
 case "$ACTION" in
-    get)
-        do_get
-        ;;
-    build)
-        do_build
-        ;;
-    package)
-        do_package
-        ;;
-    all)
-        do_get
-        do_build
-        do_package
-        ;;
-    *)
-        error "Internal Error: unknown operation $ACTION"
-        ;;
+    get)     do_get ;;
+    build)   do_build ;;
+    package) do_package ;;
+    all)     do_get; do_build; do_package ;;
+    *)       error "Internal Error: unknown operation $ACTION" ;;
 esac
 
-info "The operation has been completed！"
+info "The operation has been completed!"
 exit 0
