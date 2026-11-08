@@ -13,8 +13,10 @@
   <project name="BakaBuildPlafrom" path="kernel/5.15-odin"      revision="gki2-odin-5.15" />
   <project name="BakaBuildPlafrom" path="kernel/5.10-EOL"       revision="kernel-5.10-EOL" />
   <project name="BakaBuildPlafrom" path="kernel/4.19-OPlusLTS"  revision="kernel-4.19-OPlusLTS" />
-  <project name="BakaBuildPlafrom" path="kernel/4.14-SandroneBH" revision="kernel-4.14-SandroneBH" />
+  <project name="BakaBuildPlafrom" path="kernel/6.6-earth" revision="bringup-6.6-earth" />
+  <project name="BakaBuildPlafrom" path="kernel/5.10-earth" revision="gki2-earth-5.10" />
 
+  
   <!-- === 设备树与恢复 (Device Tree / TWRP) === -->
   <project name="BakaBuildPlafrom" path="recovery/opd2101-twrp"  revision="TWRP-tree-opd2101" />
   <project name="BakaBuildPlafrom" path="recovery/daimier-twrp"  revision="TWRP-tree-daimier" />
