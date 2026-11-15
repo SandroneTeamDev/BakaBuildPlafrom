@@ -1,0 +1,8 @@
+=== 进程 ===
+system         372     1 10890452  4668 do_epoll_wait       0 S servicemanager.real
+=== skyward ===
+[    5.104741] skyward: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[    5.462657] skyward: the directory for the phone's hardware services can run
+[   15.573834] skyward: service descriptions not published: the service directory did not come back
+[   35.727423] skyward: the phone's own services not all started: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod registered no android.hardware.security.keymint.IKeyMintDevice/default in 20 seconds
+[   39.820244] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default (the newer call header said: look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647): look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647

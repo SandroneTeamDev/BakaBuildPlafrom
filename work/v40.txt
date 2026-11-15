@@ -1,0 +1,3 @@
+=== 诊断输出 ===
+[    5.365181] skyward: the service directory would not say what it is: ask the directory what it is: the other side is gone
+[   15.550518] skyward: service descriptions not published: the service directory did not come back

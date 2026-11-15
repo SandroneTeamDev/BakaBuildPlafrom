@@ -1,0 +1,6 @@
+=== /vendor 挂了吗 ===
+/dev/block/dm-9 on /vendor type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+=== 找这个库 ===
+ls: /vendor/lib64/android.hardware.security.keymint*: No such file or directory
+996
+=== 在 /mnt/vendor 找 ===

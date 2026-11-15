@@ -1,0 +1,6 @@
+=== 进程 ===
+=== skyward 关键 ===
+=== servicemanager ===
+[    4.032730] init: Parsing file /system/etc/init/hwservicemanager.rc...
+[    4.032903] init: Parsing file /system/etc/init/servicemanager.rc...
+=== pstore ===

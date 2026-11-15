@@ -1,0 +1,316 @@
+e_count = 0
+[   20.258948] read F_IC_STAT success stat=4
+[   20.258955] eoc_stat_count=0
+[   20.258962] not support psy_type to check charger parameters
+[   20.258967] get_index: value = 4278, index[0] = 3, index[1] = 3
+[   20.258978] get_index: value = 4278, index[0] = 3, index[1] = 3, new_index = 3
+[   20.258984] handle_step_charge index = 3
+[   20.258988] get_index: value = 314, index[0] = 4, index[1] = 4
+[   20.258998] get_index: value = 314, index[0] = 4, index[1] = 4, new_index = 4
+[   20.259007] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   20.265881] connector_temp_get 0
+[   20.265893] monitor_typec_burn get typec temp=0 otg_enable=0
+[   20.268179] battcont_online_set val:919
+[   20.268187] monitor_main_connector val =919
+[   20.461487] [ FTS ]  fts_enter_pointer_event_handler :  Event 0x13 - Press ID[0] type = 1
+[   20.530235] [ FTS ]  fts_leave_pointer_event_handler :  Event 0x33 - release ID[0] type = 1
+[   20.530816] binder: 333:522 transaction call to 0:0 failed 4/29189/-22, code 2 size 192-0 line 3166
+[   20.542775] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.543022] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default: the other side is gone
+[   20.558533] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.571123] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.587611] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.604131] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.628647] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.637116] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.653590] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.670091] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.686573] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.703081] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.719587] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.736086] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.752551] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.769040] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.785537] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.800196] init: starting service 'logd'...
+[   20.800455] init: Created socket '/dev/socket/logd', mode 666, user 1036, group 1036
+[   20.800580] init: Created socket '/dev/socket/logdr', mode 666, user 1036, group 1036
+[   20.800704] init: Created socket '/dev/socket/logdw', mode 222, user 1036, group 1036
+[   20.800721] init: Opened file '/proc/kmsg', flags 0
+[   20.800738] init: Opened file '/dev/kmsg', flags 1
+[   20.801792] init: cpuset cgroup controller is not mounted!
+[   20.801883] init: failed to write pid to files: couldn't write 529 to /dev/cpuset/system-background/tasks: No such file or directory
+[   20.802075] KernelSU: hook_manager: unmark 529 exec /system/bin/logd
+[   20.802125] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.802226] init: cannot execv('/system/bin/logd'). See the 'Debugging init' section of init's README.md for tips: Permission denied
+[   20.802259] init: starting service 'wait_for_keymaster'...
+[   20.803244] init: cpuset cgroup controller is not mounted!
+[   20.803354] KernelSU: hook_manager: unmark 530 exec /system/bin/wait_for_keymaster
+[   20.803489] init: Service 'logd' (pid 529) exited with status 127
+[   20.803507] init: Sending signal 9 to service 'logd' (pid 529) process group...
+[   20.803571] libprocessgroup: Successfully killed process cgroup uid 1036 pid 529 in 0ms
+[   20.807155] init: Service 'wait_for_keymaster' (pid 530) exited with status 1
+[   20.807166] init: Sending signal 9 to service 'wait_for_keymaster' (pid 530) process group...
+[   20.807194] libprocessgroup: Successfully killed process cgroup uid 0 pid 530 in 0ms
+[   20.818568] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.835036] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.851525] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.868032] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   20.963684] input_suspend_get 0
+[   20.964231] input_suspend_get 0
+[   20.964360] get pe5 fail
+[   20.964480] get pe5 fail
+[   20.964599] get pe5 fail
+[   20.964721] mt_usb_get_property psp:4
+[   20.964731] input_suspend_get 0
+[   20.964741] input_suspend_get 0
+[   20.964811] POWER_SUPPLY_PROP_STATUS=1
+[   20.976668] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   21.188876] init: starting service 'servicemanager'...
+[   21.189813] init: cpuset cgroup controller is not mounted!
+[   21.189903] init: failed to write pid to files: couldn't write 531 to /dev/cpuset/system-background/tasks: No such file or directory
+[   21.189996] KernelSU: hook_manager: unmark 531 exec /system/bin/servicemanager
+[   21.195744] init: Service 'servicemanager' (pid 531) exited with status 1
+[   21.195757] init: Sending signal 9 to service 'servicemanager' (pid 531) process group...
+[   21.195805] libprocessgroup: Successfully killed process cgroup uid 1000 pid 531 in 0ms
+[   21.195888] init: Command 'restart apexd' action=onrestart (<Service 'servicemanager' onrestart>:1) took 0ms and failed: service apexd not found
+[   21.195911] init: Command 'restart audioserver' action=onrestart (<Service 'servicemanager' onrestart>:2) took 0ms and failed: service audioserver not found
+[   21.196011] init: starting service 'mtk.plpath.utils.link'...
+[   21.196767] init: cpuset cgroup controller is not mounted!
+[   21.196838] KernelSU: hook_manager: unmark 532 exec /system/bin/mtk_plpath_utils
+[   21.198310] init: starting service 'gatekeeperd'...
+[   21.199067] init: cpuset cgroup controller is not mounted!
+[   21.199145] init: failed to write pid to files: couldn't write 533 to /dev/cpuset/system-background/tasks: No such file or directory
+[   21.199211] KernelSU: hook_manager: unmark 533 exec /system/bin/gatekeeperd
+[   21.200779] init: starting service 'keystore2'...
+[   21.202084] init: cpuset cgroup controller is not mounted!
+[   21.202173] init: failed to write pid to files: couldn't write 534 to /dev/cpuset/foreground/tasks: No such file or directory
+[   21.202246] KernelSU: hook_manager: unmark 534 exec /system/bin/keystore2
+[   21.202347] init: cannot execv('/system/bin/keystore2'). See the 'Debugging init' section of init's README.md for tips: Permission denied
+[   21.203188] init: Service 'gatekeeperd' (pid 533) exited with status 1
+[   21.203217] init: Sending signal 9 to service 'gatekeeperd' (pid 533) process group...
+[   21.203324] libprocessgroup: Successfully killed process cgroup uid 1000 pid 533 in 0ms
+[   21.203634] init: Service 'keystore2' (pid 534) exited with status 127
+[   21.203655] init: Sending signal 9 to service 'keystore2' (pid 534) process group...
+[   21.203733] libprocessgroup: Successfully killed process cgroup uid 1017 pid 534 in 0ms
+[   21.205207] input_suspend_get 0
+[   21.205722] input_suspend_get 0
+[   21.205852] get pe5 fail
+[   21.205971] get pe5 fail
+[   21.206090] get pe5 fail
+[   21.206291] mt_usb_get_property psp:4
+[   21.206302] input_suspend_get 0
+[   21.206312] input_suspend_get 0
+[   21.206394] POWER_SUPPLY_PROP_STATUS=1
+[   21.207342] input_suspend_get 0
+[   21.207825] input_suspend_get 0
+[   21.207948] get pe5 fail
+[   21.208098] get pe5 fail
+[   21.208241] get pe5 fail
+[   21.208361] mt_usb_get_property psp:4
+[   21.208372] input_suspend_get 0
+[   21.208382] input_suspend_get 0
+[   21.208455] POWER_SUPPLY_PROP_STATUS=1
+[   21.208759] init: processing action (persist.vendor.mtk.pl_lnk=1) from (/system/etc/init/mtk-plpath-utils.rc:4)
+[   21.208987] init: Command 'symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a' action=persist.vendor.mtk.pl_lnk=1 (/system/etc/init/mtk-plpath-utils.rc:5) took 0ms and failed: symlink() failed: File exists
+[   21.209102] init: Command 'symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b' action=persist.vendor.mtk.pl_lnk=1 (/system/etc/init/mtk-plpath-utils.rc:6) took 0ms and failed: symlink() failed: File exists
+[   21.209222] init: Service 'mtk.plpath.utils.link' (pid 532) exited with status 255 oneshot service took 0.012000 seconds in background
+[   21.209236] init: Sending signal 9 to service 'mtk.plpath.utils.link' (pid 532) process group...
+[   21.209311] libprocessgroup: Successfully killed process cgroup uid 0 pid 532 in 0ms
+[   21.209408] input_suspend_get 0
+[   21.209883] input_suspend_get 0
+[   21.210004] get pe5 fail
+[   21.210123] get pe5 fail
+[   21.210237] get pe5 fail
+[   21.210354] mt_usb_get_property psp:4
+[   21.210364] input_suspend_get 0
+[   21.210373] input_suspend_get 0
+[   21.210441] POWER_SUPPLY_PROP_STATUS=1
+[   21.307061] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   21.314019] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4731
+[   21.314028] check_charge_data: charge_status=1,1 
+[   21.314415] i2c_error_count_get 0
+[   21.314423] authentic_get 0
+[   21.314430] cell_supplier_get 2
+[   21.314437] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   21.314444] check_charge_data cycle_count active reduce fv 15 mv
+[   21.314456] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4265 19 314], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   21.314624] isc_alert_level_get:now isc:0.
+[   21.314790] soa_alert_level_get:now soa:0.
+[   21.314798] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   21.314806] charge_done_get 0
+[   21.314816] capacity_raw_get 9206
+[   21.314826] fastcharge_mode_set 0
+[   21.314833] monitor_delay_set 30000
+[   21.314843] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   21.314935] read F_IC_STAT success stat=4
+[   21.314942] eoc_stat_count=0
+[   21.314949] not support psy_type to check charger parameters
+[   21.314953] get_index: value = 4265, index[0] = 3, index[1] = 3
+[   21.314965] get_index: value = 4265, index[0] = 2, index[1] = 3, new_index = 2
+[   21.314971] handle_step_charge index = 2
+[   21.314975] get_index: value = 314, index[0] = 4, index[1] = 4
+[   21.314985] get_index: value = 314, index[0] = 4, index[1] = 4, new_index = 4
+[   21.314994] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   21.321864] connector_temp_get 0
+[   21.321875] monitor_typec_burn get typec temp=0 otg_enable=0
+[   21.324160] battcont_online_set val:919
+[   21.324168] monitor_main_connector val =919
+[   22.211568] input_suspend_get 0
+[   22.212104] input_suspend_get 0
+[   22.212231] get pe5 fail
+[   22.212350] get pe5 fail
+[   22.212478] get pe5 fail
+[   22.212604] mt_usb_get_property psp:4
+[   22.212614] input_suspend_get 0
+[   22.212623] input_suspend_get 0
+[   22.212699] POWER_SUPPLY_PROP_STATUS=1
+[   22.225289] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   22.363101] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4731
+[   22.370057] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4737
+[   22.370066] check_charge_data: charge_status=1,1 
+[   22.370456] i2c_error_count_get 0
+[   22.370465] authentic_get 0
+[   22.370473] cell_supplier_get 2
+[   22.370480] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   22.370487] check_charge_data cycle_count active reduce fv 15 mv
+[   22.370499] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4294 0 314], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   22.370668] isc_alert_level_get:now isc:0.
+[   22.370837] soa_alert_level_get:now soa:0.
+[   22.370845] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   22.370853] charge_done_get 0
+[   22.370863] capacity_raw_get 9206
+[   22.370875] fastcharge_mode_set 0
+[   22.370882] monitor_delay_set 30000
+[   22.370892] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   22.370994] read F_IC_STAT success stat=4
+[   22.371001] eoc_stat_count=0
+[   22.371008] not support psy_type to check charger parameters
+[   22.371012] get_index: value = 4294, index[0] = 2, index[1] = 3
+[   22.371024] get_index: value = 4294, index[0] = 2, index[1] = 2, new_index = 2
+[   22.371031] handle_step_charge index = 2
+[   22.371034] get_index: value = 314, index[0] = 4, index[1] = 4
+[   22.371045] get_index: value = 314, index[0] = 4, index[1] = 4, new_index = 4
+[   22.371054] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   22.377926] connector_temp_get 0
+[   22.377938] monitor_typec_burn get typec temp=0 otg_enable=0
+[   22.380232] battcont_online_set val:919
+[   22.380240] monitor_main_connector val =919
+[   23.213896] input_suspend_get 0
+[   23.214417] input_suspend_get 0
+[   23.214542] get pe5 fail
+[   23.214660] get pe5 fail
+[   23.214778] get pe5 fail
+[   23.214898] mt_usb_get_property psp:4
+[   23.214908] input_suspend_get 0
+[   23.214918] input_suspend_get 0
+[   23.214987] POWER_SUPPLY_PROP_STATUS=1
+[   23.228723] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   23.288309] input_suspend_get 0
+[   23.288783] input_suspend_get 0
+[   23.288904] get pe5 fail
+[   23.289022] get pe5 fail
+[   23.289136] get pe5 fail
+[   23.289252] mt_usb_get_property psp:4
+[   23.289263] input_suspend_get 0
+[   23.289272] input_suspend_get 0
+[   23.289341] POWER_SUPPLY_PROP_STATUS=1
+[   23.419096] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4750
+[   23.426053] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4737
+[   23.426061] check_charge_data: charge_status=1,1 
+[   23.426447] i2c_error_count_get 0
+[   23.426464] authentic_get 0
+[   23.426472] cell_supplier_get 2
+[   23.426479] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   23.426486] check_charge_data cycle_count active reduce fv 15 mv
+[   23.426498] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4298 -37 314], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   23.426667] isc_alert_level_get:now isc:0.
+[   23.426834] soa_alert_level_get:now soa:0.
+[   23.426842] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   23.426849] charge_done_get 0
+[   23.426859] capacity_raw_get 9206
+[   23.426869] fastcharge_mode_set 0
+[   23.426877] monitor_delay_set 30000
+[   23.426886] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   23.426979] read F_IC_STAT success stat=4
+[   23.426986] eoc_stat_count=0
+[   23.426993] not support psy_type to check charger parameters
+[   23.426997] get_index: value = 4298, index[0] = 2, index[1] = 2
+[   23.427009] get_index: value = 4298, index[0] = 2, index[1] = 2, new_index = 2
+[   23.427015] handle_step_charge index = 2
+[   23.427018] get_index: value = 314, index[0] = 4, index[1] = 4
+[   23.427029] get_index: value = 314, index[0] = 4, index[1] = 4, new_index = 4
+[   23.427037] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   23.433906] connector_temp_get 0
+[   23.433918] monitor_typec_burn get typec temp=0 otg_enable=0
+[   23.436204] battcont_online_set val:919
+[   23.436212] monitor_main_connector val =919
+[   24.290425] input_suspend_get 0
+[   24.290924] input_suspend_get 0
+[   24.291048] get pe5 fail
+[   24.291166] get pe5 fail
+[   24.291312] get pe5 fail
+[   24.291441] mt_usb_get_property psp:4
+[   24.291450] input_suspend_get 0
+[   24.291459] input_suspend_get 0
+[   24.291534] POWER_SUPPLY_PROP_STATUS=1
+[   24.370723] input_suspend_get 0
+[   24.370736] input_suspend_get 0
+[   24.377623] Vbat=4298 vbats=4310 vbus:4743 ibus:415 I=-37 T=31 uisoc:94 type:usb>usb pd:5 swchg_ibat:80 cv:4430000
+[   24.377632] input_suspend_get 0
+[   24.377641] input_suspend_get 0
+[   24.377649] input_suspend_get 0
+[   24.377660] mtk_charger_start_timer: alarm timer start:0, 34 353707924
+[   24.385105] input_suspend_get 0
+[   24.385115] input_suspend_get 0
+[   24.405757] tmp:31 (jeita:0 sm:0 cv:0 en:0) (sm:1) en:1 c:0 s:0 ov:0 sc:0 1 1 saf_cmd:-1 bat_mon:0 0
+[   24.412823] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   24.412832] select_cv:cv=4435
+[   24.412840] charging_current_limit(uA) 500000 500000 300000 300000
+[   24.412849] USB set input current 500mA charging
+[   24.412957] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:500000 0 0 type:4:5 usb_unlimited:0 usbif:0 usbsm:0 aicl:-1 atm:0 bm:2 b:1 mtbf:0
+[   24.412965] do_algorithm is_basic:1
+[   24.413065] do_algorithm:old_cv=0,cv=4435, vbat_mon_en=0
+[   24.448520] mt6375-chg 11e01000.i2c:mt6375@34:chg: mt6375_dump_registers CC = 500mA, AICR = 500mA, MIVR = 4600mV, IEOC = 200mA, CV = 4430mV\x0aVBUS = 4737mV, IBUS = 415mA, VBAT = 4311mV, IBAT = 102mA, VSYS = 4311mV\x0aCHG_STAT = 0x04, CHG_STAT0 = 0xC1, CHG_STAT1 = 0x40, CHG_TOP1 = 0xB3, CHG_TOP2 = 0x43, CHG_EOC = 0x30
+[   24.449025] input_suspend_get 0
+[   24.455996] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4756
+[   24.475029] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   24.481996] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   24.482005] check_charge_data: charge_status=1,1 
+[   24.482393] i2c_error_count_get 0
+[   24.482401] authentic_get 0
+[   24.482408] cell_supplier_get 2
+[   24.482414] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   24.482422] check_charge_data cycle_count active reduce fv 15 mv
+[   24.482433] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4298 -37 314], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   24.482601] isc_alert_level_get:now isc:0.
+[   24.482769] soa_alert_level_get:now soa:0.
+[   24.482776] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   24.482784] charge_done_get 0
+[   24.482794] capacity_raw_get 9206
+[   24.482803] fastcharge_mode_set 0
+[   24.482810] monitor_delay_set 30000
+[   24.482820] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   24.482912] read F_IC_STAT success stat=4
+[   24.482919] eoc_stat_count=0
+[   24.482926] not support psy_type to check charger parameters
+[   24.482930] get_index: value = 4298, index[0] = 2, index[1] = 2
+[   24.482941] get_index: value = 4298, index[0] = 2, index[1] = 2, new_index = 2
+[   24.482948] handle_step_charge index = 2
+[   24.482951] get_index: value = 314, index[0] = 4, index[1] = 4
+[   24.482962] get_index: value = 314, index[0] = 4, index[1] = 4, new_index = 4
+[   24.482970] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   24.489839] connector_temp_get 0
+[   24.489851] monitor_typec_burn get typec temp=0 otg_enable=0
+[   24.492135] battcont_online_set val:919
+[   24.492143] monitor_main_connector val =919
+[   25.292725] input_suspend_get 0
+[   25.293234] input_suspend_get 0
+[   25.293362] get pe5 fail
+[   25.293479] get pe5 fail
+[   25.293598] get pe5 fail
+[   25.293719] mt_usb_get_property psp:4
+[   25.293730] input_suspend_get 0
+[   25.293740] input_suspend_get 0
+[   25.293808] POWER_SUPPLY_PROP_STATUS=1
+[   25.306925] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0

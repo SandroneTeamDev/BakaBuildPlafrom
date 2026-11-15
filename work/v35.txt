@@ -1,0 +1,5 @@
+=== 进程 ===
+system         371     1 10786004  4800 do_epoll_wait       0 S servicemanager.real
+=== skyward ===
+[    5.080274] skyward: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[    5.409353] skyward: the directory for the phone's hardware services can run

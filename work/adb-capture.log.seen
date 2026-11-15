@@ -1,0 +1,1111 @@
+[32m[    4.979469] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    4.979619] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    4.998181] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.001411] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.001662] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.121021] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.121065] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.121088] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.121106] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.121124] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.121141] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.121161] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.121181] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.121201] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.126801] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.144413] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.145897] [33mskyward[0m: firmware on md1img not mounted: neither /dev/block/by-name/md1img nor /dev/block/by-name/md1img is here
+[32m[    5.148045] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.251655] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.251736] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.251775] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.251813] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.251850] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.251885] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.251920] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.251954] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.251988] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.252022] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.252057] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.252091] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.252124] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.252158] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.252192] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.252227] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.252260] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.252295] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.252329] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.252363] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.252398] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.252432] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.252465] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.252499] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.252533] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.252579] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.252615] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.252649] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.320455] [33mskyward[0m: the directory for the phone's hardware services can run
+[   15.414098] skyward: devices not brought up: the service directory did not come back
+[   15.826113] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.881967] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    4.994251] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    4.994401] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.013706] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.017552] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.017779] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.140947] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.141045] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.141110] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.141165] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.141218] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.141272] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.141334] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.141400] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.141461] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.153606] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.181651] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.184640] [33mskyward[0m: firmware on md1img not mounted: neither /dev/block/by-name/md1img nor /dev/block/by-name/md1img is here
+[32m[    5.188924] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.293460] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.293555] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.293611] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.293665] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.293718] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.293772] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.293826] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.293879] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.293933] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.293987] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.294041] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.294095] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.294148] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.294202] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.294256] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.294308] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.294363] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.294417] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.294470] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.294523] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.294577] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.294630] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.294685] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.294739] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.294793] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.294858] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.294913] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.294967] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.348874] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.348874] skyward: the directory for the phone's hardware services can run
+[32m[    5.005685] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.005824] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.025905] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.030208] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.030450] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.156922] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.157016] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.157080] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.157134] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.157188] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.157240] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.157300] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.157363] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.157423] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.169593] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.197448] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.200501] [33mskyward[0m: firmware on md1img not mounted: neither /dev/block/by-name/md1img nor /dev/block/by-name/md1img is here
+[32m[    5.204654] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.307369] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.307410] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.307429] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.307447] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.307464] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.307482] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.307499] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.307517] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.307534] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.307552] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.307569] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.307587] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.307604] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.307622] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.307640] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.307671] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.307688] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.307705] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.307722] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.307740] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.307757] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.307775] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.307791] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.307808] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.307826] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.307847] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.307864] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.307882] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.357473] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.357473] skyward: the directory for the phone's hardware services can run
+[   15.842695] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.898376] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.698201] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.698314] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.717565] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.721064] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.721269] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.847817] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.847912] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.847977] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.848031] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.848084] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.848136] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.848197] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.848262] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.848324] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.860458] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.882047] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.885108] [33mskyward[0m: firmware on md1img not mounted: neither /dev/block/by-name/md1img nor /dev/block/by-name/md1img is here
+[32m[    5.889226] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.992252] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.992296] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.992316] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.992334] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.992353] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.992371] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.992387] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.992404] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.992421] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.992439] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.992456] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.992472] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.992489] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.992506] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.992523] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.992540] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.992557] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.992574] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.992590] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.992607] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.992624] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.992641] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.992658] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.992675] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.992692] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.992714] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.992731] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.992748] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.068705] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.992658] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.992675] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.992692] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.992714] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.992731] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.992748] skyward: loaded /lib/modules/haptic.ko
+[    6.068705] skyward: the directory for the phone's hardware services can run
+[   16.569266] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   16.625683] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.752373] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.752488] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.771619] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.775208] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.775407] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.853107] [33mskyward[0m: partitions not mounted: mount product_a: mount /dev/block/dm-6 on /product as erofs: No such file or directory (os error 2)
+[32m[    6.242646] [33mskyward[0m: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[32m[    6.243138] [33mskyward[0m: the motor not brought up: no input device takes force-feedback effects
+[32m[    6.246774] [33mskyward[0m: the pages speak Hans, the language chosen, and the locale named is none
+[    6.242646] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[    6.243138] skyward: the motor not brought up: no input device takes force-feedback effects
+[    6.246774] skyward: the pages speak Hans, the language chosen, and the locale named is none
+[32m[    5.793211] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.793327] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.812224] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.815697] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.815926] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.942992] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.943077] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.943138] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.943179] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.943214] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.943248] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.943287] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.943329] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.943368] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.951669] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.980017] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.981554] [33mskyward[0m: firmware on md1img not mounted: neither /dev/block/by-name/md1img nor /dev/block/by-name/md1img is here
+[32m[    5.983815] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    6.087245] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    6.087350] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    6.087414] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    6.087494] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    6.087548] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    6.087612] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    6.087676] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    6.087739] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    6.087793] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    6.087846] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    6.087908] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    6.087973] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    6.088036] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    6.088089] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    6.088153] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    6.088216] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    6.088280] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    6.088334] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    6.088387] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    6.088439] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    6.088492] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    6.088544] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    6.088597] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    6.088649] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    6.088701] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    6.088767] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    6.088820] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    6.088873] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.157267] [33mskyward[0m: the directory for the phone's hardware services can run
+[    6.087245] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    6.087350] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    6.087414] skyward: loaded /lib/modules/mrdump.ko
+[    6.087494] skyward: loaded /lib/modules/aee_aed.ko
+[    6.087548] skyward: loaded /lib/modules/mmprofile.ko
+[    6.087612] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    6.087676] skyward: loaded /lib/modules/mtk_dramc.ko
+[    6.087739] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    6.087793] skyward: loaded /lib/modules/mtk-smi.ko
+[    6.087846] skyward: loaded /lib/modules/mmqos-common.ko
+[    6.087908] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    6.087973] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    6.088036] skyward: loaded /lib/modules/leds-mtk.ko
+[    6.088089] skyward: loaded /lib/modules/clkbuf.ko
+[    6.088153] skyward: loaded /lib/modules/system_heap.ko
+[    6.088216] skyward: loaded /lib/modules/mtk_sync.ko
+[    6.088280] skyward: loaded /lib/modules/mtk_slbc.ko
+[    6.088334] skyward: loaded /lib/modules/emi-mpu.ko
+[    6.088387] skyward: loaded /lib/modules/emi.ko
+[    6.088439] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    6.088492] skyward: loaded /lib/modules/vcp_status.ko
+[    6.088544] skyward: loaded /lib/modules/iommu_secure.ko
+[    6.088597] skyward: loaded /lib/modules/iommu_debug.ko
+[    6.088649] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    6.088701] skyward: loaded /lib/modules/mtk-mml.ko
+[    6.088767] skyward: loaded /lib/modules/mediatek-drm.ko
+[    6.088820] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    6.088873] skyward: loaded /lib/modules/haptic.ko
+[    6.157267] skyward: the directory for the phone's hardware services can run
+[32m[    5.784625] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.784745] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.799783] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "bootonce-bootloader" args [], asking for Menu
+[32m[    5.802871] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.803080] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.919270] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.919348] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.919403] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.919442] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.919477] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.919512] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.919551] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.919593] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.919633] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.927720] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.954872] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.958974] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.962570] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    6.081836] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    6.081880] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    6.081899] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    6.081916] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    6.081934] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    6.081954] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    6.081977] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    6.081996] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    6.082013] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    6.082030] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    6.082048] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    6.082065] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    6.082082] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    6.082099] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    6.082116] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    6.082134] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    6.082151] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    6.082168] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    6.082184] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    6.082202] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    6.082219] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    6.082236] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    6.082252] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    6.082269] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    6.082287] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    6.082310] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    6.082327] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    6.082344] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.157613] [33mskyward[0m: the directory for the phone's hardware services can run
+[    6.082252] skyward: loaded /lib/modules/iommu_debug.ko
+[    6.082269] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    6.082287] skyward: loaded /lib/modules/mtk-mml.ko
+[    6.082310] skyward: loaded /lib/modules/mediatek-drm.ko
+[    6.082327] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    6.082344] skyward: loaded /lib/modules/haptic.ko
+[    6.157613] skyward: the directory for the phone's hardware services can run
+[32m[    5.027467] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.027584] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.046591] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.050056] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.050252] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.170652] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.170697] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.170720] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.170737] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.170755] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.170772] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.170792] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.170813] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.170833] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.177960] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.195915] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.200089] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.203774] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.324766] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.324861] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.324916] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.324970] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.325023] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.325076] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.325129] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.325182] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.325234] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.325287] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.325341] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.325394] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.325446] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.325499] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.325552] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.325604] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.325657] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.325710] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.325763] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.325815] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.325868] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.325920] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.325973] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.326025] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.326077] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.326143] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.326196] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.326249] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.401369] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.325446] skyward: loaded /lib/modules/leds-mtk.ko
+[    5.325499] skyward: loaded /lib/modules/clkbuf.ko
+[    5.325552] skyward: loaded /lib/modules/system_heap.ko
+[    5.325604] skyward: loaded /lib/modules/mtk_sync.ko
+[    5.325657] skyward: loaded /lib/modules/mtk_slbc.ko
+[    5.325710] skyward: loaded /lib/modules/emi-mpu.ko
+[    5.325763] skyward: loaded /lib/modules/emi.ko
+[    5.325815] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    5.325868] skyward: loaded /lib/modules/vcp_status.ko
+[    5.325920] skyward: loaded /lib/modules/iommu_secure.ko
+[    5.325973] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.326025] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.326077] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.326143] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.326196] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.326249] skyward: loaded /lib/modules/haptic.ko
+[    5.401369] skyward: the directory for the phone's hardware services can run
+[   15.909744] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.965830] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    4.914079] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    4.914220] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    4.933929] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    4.937336] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    4.937532] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.053491] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.053583] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.053647] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.053702] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.053756] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.053810] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.053870] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.053935] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.053995] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.065982] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.094926] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.097220] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.099428] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.202745] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.202787] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.202806] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.202824] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.202841] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.202859] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.202876] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.202893] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.202910] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.202927] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.202944] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.202961] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.202978] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.202995] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.203012] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.203028] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.203045] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.203062] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.203092] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.203109] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.203126] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.203143] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.203160] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.203177] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.203194] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.203215] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.203232] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.203248] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.260621] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.260621] skyward: the directory for the phone's hardware services can run
+[   15.761940] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.818680] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.756777] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.756895] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.784097] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.787526] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.787734] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.912556] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.912637] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.912695] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.912735] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.912770] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.912805] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.912844] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.912886] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.912925] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.921769] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.950017] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.952474] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.954741] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    6.056940] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    6.056983] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    6.057003] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    6.057021] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    6.057040] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    6.057057] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    6.057074] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    6.057091] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    6.057108] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    6.057125] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    6.057142] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    6.057159] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    6.057176] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    6.057192] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    6.057210] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    6.057227] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    6.057244] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    6.057260] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    6.057277] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    6.057294] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    6.057311] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    6.057327] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    6.057344] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    6.057361] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    6.057377] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    6.057399] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    6.057416] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    6.057432] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.123735] [33mskyward[0m: the directory for the phone's hardware services can run
+[    6.123735] skyward: the directory for the phone's hardware services can run
+[   16.618006] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   16.674555] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.001465] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.001584] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.016175] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "bootonce-bootloader" args [], asking for Menu
+[32m[    5.018612] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.018854] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.136597] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.136641] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.136665] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.136683] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.136700] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.136717] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.136737] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.136757] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.136776] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.141279] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.158202] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.162330] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.165882] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.285827] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.285871] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.285891] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.285909] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.285925] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.285942] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.285959] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.285976] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.285994] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.286011] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.286027] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.286044] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.286061] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.286078] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.286095] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.286112] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.286129] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.286146] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.286163] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.286180] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.286196] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.286213] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.286230] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.286247] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.286264] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.286286] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.286303] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.286320] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.353676] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.286303] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.286320] skyward: loaded /lib/modules/haptic.ko
+[    5.353676] skyward: the directory for the phone's hardware services can run
+[32m[    5.046899] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.047020] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.066111] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.069890] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.070110] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.194820] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.194893] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.194937] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.194973] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.195007] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.195042] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.195081] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.195123] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.195162] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.204358] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.235148] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.237474] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.239715] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.343103] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.343197] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.343251] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.343305] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.343358] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.343411] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.343465] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.343517] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.343571] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.343625] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.343697] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.343750] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.343803] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.343855] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.343908] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.343960] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.344013] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.344065] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.344118] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.344171] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.344223] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.344277] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.344329] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.344382] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.344434] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.344500] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.344553] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.344606] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.424189] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.343103] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    5.343197] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    5.343251] skyward: loaded /lib/modules/mrdump.ko
+[    5.343305] skyward: loaded /lib/modules/aee_aed.ko
+[    5.343358] skyward: loaded /lib/modules/mmprofile.ko
+[    5.343411] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    5.343465] skyward: loaded /lib/modules/mtk_dramc.ko
+[    5.343517] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    5.343571] skyward: loaded /lib/modules/mtk-smi.ko
+[    5.343625] skyward: loaded /lib/modules/mmqos-common.ko
+[    5.343697] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    5.343750] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    5.343803] skyward: loaded /lib/modules/leds-mtk.ko
+[    5.343855] skyward: loaded /lib/modules/clkbuf.ko
+[    5.343908] skyward: loaded /lib/modules/system_heap.ko
+[    5.343960] skyward: loaded /lib/modules/mtk_sync.ko
+[    5.344013] skyward: loaded /lib/modules/mtk_slbc.ko
+[    5.344065] skyward: loaded /lib/modules/emi-mpu.ko
+[    5.344118] skyward: loaded /lib/modules/emi.ko
+[    5.344171] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    5.344223] skyward: loaded /lib/modules/vcp_status.ko
+[    5.344277] skyward: loaded /lib/modules/iommu_secure.ko
+[    5.344329] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.344382] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.344434] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.344500] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.344553] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.344606] skyward: loaded /lib/modules/haptic.ko
+[    5.424189] skyward: the directory for the phone's hardware services can run
+[   15.882582] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.938822] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.842434] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.842576] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.864472] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.868717] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.868962] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.992093] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.992135] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.992158] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.992177] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.992195] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.992213] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.992232] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.992253] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.992273] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.997808] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    6.016138] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    6.020252] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    6.023907] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    6.142970] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    6.143013] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    6.143032] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    6.143049] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    6.143067] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    6.143084] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    6.143102] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    6.143119] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    6.143137] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    6.143154] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    6.143172] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    6.143189] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    6.143206] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    6.143223] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    6.143240] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    6.143258] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    6.143275] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    6.143292] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    6.143310] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    6.143327] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    6.143344] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    6.143362] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    6.143379] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    6.143396] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    6.143414] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    6.143436] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    6.143453] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    6.143471] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.208630] [33mskyward[0m: the directory for the phone's hardware services can run
+[    6.142970] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    6.143013] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    6.143032] skyward: loaded /lib/modules/mrdump.ko
+[    6.143049] skyward: loaded /lib/modules/aee_aed.ko
+[    6.143067] skyward: loaded /lib/modules/mmprofile.ko
+[    6.143084] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    6.143102] skyward: loaded /lib/modules/mtk_dramc.ko
+[    6.143119] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    6.143137] skyward: loaded /lib/modules/mtk-smi.ko
+[    6.143154] skyward: loaded /lib/modules/mmqos-common.ko
+[    6.143172] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    6.143189] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    6.143206] skyward: loaded /lib/modules/leds-mtk.ko
+[    6.143223] skyward: loaded /lib/modules/clkbuf.ko
+[    6.143240] skyward: loaded /lib/modules/system_heap.ko
+[    6.143258] skyward: loaded /lib/modules/mtk_sync.ko
+[    6.143275] skyward: loaded /lib/modules/mtk_slbc.ko
+[    6.143292] skyward: loaded /lib/modules/emi-mpu.ko
+[    6.143310] skyward: loaded /lib/modules/emi.ko
+[    6.143327] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    6.143344] skyward: loaded /lib/modules/vcp_status.ko
+[    6.143362] skyward: loaded /lib/modules/iommu_secure.ko
+[    6.143379] skyward: loaded /lib/modules/iommu_debug.ko
+[    6.143396] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    6.143414] skyward: loaded /lib/modules/mtk-mml.ko
+[    6.143436] skyward: loaded /lib/modules/mediatek-drm.ko
+[    6.143453] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    6.143471] skyward: loaded /lib/modules/haptic.ko
+[    6.208630] skyward: the directory for the phone's hardware services can run
+[   16.269353] skyward: devices not brought up: the service directory did not come back
+[   16.673055] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   16.730130] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.775175] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.775293] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.801102] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.804717] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.804932] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.930990] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.931084] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.931149] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.931203] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.931256] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.931310] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.931370] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.931434] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.931494] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.944011] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.963576] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.967659] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.971261] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    6.090436] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    6.090476] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    6.090499] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    6.090518] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    6.090536] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    6.090554] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    6.090572] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    6.090588] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    6.090605] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    6.090622] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    6.090639] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    6.090657] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    6.090674] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    6.090691] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    6.090708] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    6.090725] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    6.090742] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    6.090759] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    6.090776] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    6.090793] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    6.090810] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    6.090828] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    6.090845] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    6.090862] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    6.090880] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    6.090902] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    6.090920] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    6.090936] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    6.161961] [33mskyward[0m: the directory for the phone's hardware services can run
+[    6.090436] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    6.090476] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    6.090499] skyward: loaded /lib/modules/mrdump.ko
+[    6.090518] skyward: loaded /lib/modules/aee_aed.ko
+[    6.090536] skyward: loaded /lib/modules/mmprofile.ko
+[    6.090554] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    6.090572] skyward: loaded /lib/modules/mtk_dramc.ko
+[    6.090588] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    6.090605] skyward: loaded /lib/modules/mtk-smi.ko
+[    6.090622] skyward: loaded /lib/modules/mmqos-common.ko
+[    6.090639] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    6.090657] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    6.090674] skyward: loaded /lib/modules/leds-mtk.ko
+[    6.090691] skyward: loaded /lib/modules/clkbuf.ko
+[    6.090708] skyward: loaded /lib/modules/system_heap.ko
+[    6.090725] skyward: loaded /lib/modules/mtk_sync.ko
+[    6.090742] skyward: loaded /lib/modules/mtk_slbc.ko
+[    6.090759] skyward: loaded /lib/modules/emi-mpu.ko
+[    6.090776] skyward: loaded /lib/modules/emi.ko
+[    6.090793] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    6.090810] skyward: loaded /lib/modules/vcp_status.ko
+[    6.090828] skyward: loaded /lib/modules/iommu_secure.ko
+[    6.090845] skyward: loaded /lib/modules/iommu_debug.ko
+[    6.090862] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    6.090880] skyward: loaded /lib/modules/mtk-mml.ko
+[    6.090902] skyward: loaded /lib/modules/mediatek-drm.ko
+[    6.090920] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    6.090936] skyward: loaded /lib/modules/haptic.ko
+[    6.161961] skyward: the directory for the phone's hardware services can run
+[32m[    5.084253] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.084367] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.103293] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.106875] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.107073] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.217850] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.217946] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.218010] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.218064] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.218117] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.218169] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.218228] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.218292] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.218352] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.230685] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.260335] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.262662] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.264949] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.368115] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.368207] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.368261] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.368313] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.368366] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.368418] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.368470] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.368523] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.368576] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.368628] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.368680] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.368733] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.368784] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.368837] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.368889] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.368941] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.368992] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.369044] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.369096] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.369148] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.369200] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.369252] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.369304] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.369356] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.369408] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.369473] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.369526] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.369578] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.429529] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.368115] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    5.368207] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    5.368261] skyward: loaded /lib/modules/mrdump.ko
+[    5.368313] skyward: loaded /lib/modules/aee_aed.ko
+[    5.368366] skyward: loaded /lib/modules/mmprofile.ko
+[    5.368418] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    5.368470] skyward: loaded /lib/modules/mtk_dramc.ko
+[    5.368523] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    5.368576] skyward: loaded /lib/modules/mtk-smi.ko
+[    5.368628] skyward: loaded /lib/modules/mmqos-common.ko
+[    5.368680] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    5.368733] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    5.368784] skyward: loaded /lib/modules/leds-mtk.ko
+[    5.368837] skyward: loaded /lib/modules/clkbuf.ko
+[    5.368889] skyward: loaded /lib/modules/system_heap.ko
+[    5.368941] skyward: loaded /lib/modules/mtk_sync.ko
+[    5.368992] skyward: loaded /lib/modules/mtk_slbc.ko
+[    5.369044] skyward: loaded /lib/modules/emi-mpu.ko
+[    5.369096] skyward: loaded /lib/modules/emi.ko
+[    5.369148] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    5.369200] skyward: loaded /lib/modules/vcp_status.ko
+[    5.369252] skyward: loaded /lib/modules/iommu_secure.ko
+[    5.369304] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.369356] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.369408] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.369473] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.369526] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.369578] skyward: loaded /lib/modules/haptic.ko
+[    5.429529] skyward: the directory for the phone's hardware services can run
+[   15.894707] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.951633] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[32m[    5.033349] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.033464] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.052593] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.056024] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.056219] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.187295] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.187340] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.187363] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.187380] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.187398] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.187416] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.187435] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.187456] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.187475] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.193060] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.211544] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.215686] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.219203] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.338525] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.338589] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.338608] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.338625] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.338642] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.338660] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.338677] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.338694] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.338711] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.338728] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.338745] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.338762] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.338779] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.338796] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.338812] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.338829] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.338846] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.338864] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.338880] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.338897] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.338914] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.338932] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.338950] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.338965] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.338982] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.339003] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.339020] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.339037] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.417054] [33mskyward[0m: the directory for the phone's hardware services can run
+[32m[    5.019997] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.020115] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.039526] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.043418] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.043659] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.164746] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.164790] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.164812] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.164831] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.164849] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.164868] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.164888] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.164909] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.164928] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.170494] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.188775] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.192932] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.196400] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.316187] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.316232] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.316252] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.316269] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.316287] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.316305] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.316322] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.316340] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.316357] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.316374] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.316392] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.316410] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.316427] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.316445] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.316462] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.316479] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.316496] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.316514] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.316531] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.316548] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.316565] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.316583] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.316600] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.316617] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.316635] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.316656] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.316674] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.316691] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.393551] [33mskyward[0m: the directory for the phone's hardware services can run
+ skyward: loaded /lib/modules/system_heap.ko
+[    5.316479] skyward: loaded /lib/modules/mtk_sync.ko
+[    5.316496] skyward: loaded /lib/modules/mtk_slbc.ko
+[    5.316514] skyward: loaded /lib/modules/emi-mpu.ko
+[    5.316531] skyward: loaded /lib/modules/emi.ko
+[    5.316548] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    5.316565] skyward: loaded /lib/modules/vcp_status.ko
+[    5.316583] skyward: loaded /lib/modules/iommu_secure.ko
+[    5.316600] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.316617] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.316635] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.316656] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.316674] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.316691] skyward: loaded /lib/modules/haptic.ko
+[    5.393551] skyward: the directory for the phone's hardware services can run
+[32m[    5.046829] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.046945] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.066225] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.069986] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.070174] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.194553] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.194631] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.194679] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.194714] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.194749] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.194784] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.194824] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.194866] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.194905] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.203820] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.232784] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.235072] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.237381] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.339772] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.339816] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.339835] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.339852] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.339870] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.339887] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.339904] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.339921] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.339938] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.339955] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.339973] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.339991] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.340008] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.340026] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.340043] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.340060] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.340077] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.340094] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.340111] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.340128] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.340145] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.340162] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.340179] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.340196] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.340214] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.340238] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.340256] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.340279] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.401531] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.340238] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.340256] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.340279] skyward: loaded /lib/modules/haptic.ko
+[    5.401531] skyward: the directory for the phone's hardware services can run
+[32m[    5.046329] [33mskyward[0m: main entered: argv0=Some("/system/bin/recovery") uid=0 euid=0
+[32m[    5.046447] [33mskyward[0m: running as recovery (argv0 is recovery)
+[32m[    5.065564] [33mskyward[0m: daumier 0.2.0 recovery up, misc command "boot-recovery" args [], asking for Menu
+[32m[    5.069197] [33mskyward[0m: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[32m[    5.069404] [33mskyward[0m: the CPUs run as the system runs them: 
+[32m[    5.192075] [33mskyward[0m: mounted mi_ext_a on /mnt/mi_ext (erofs)
+[32m[    5.192149] [33mskyward[0m: mounted mi_product_a on /mnt/mi_product (erofs)
+[32m[    5.192194] [33mskyward[0m: mounted odm_a on /odm (erofs)
+[32m[    5.192228] [33mskyward[0m: mounted odm_dlkm_a on /odm_dlkm (erofs)
+[32m[    5.192262] [33mskyward[0m: mounted product_a on /product (erofs)
+[32m[    5.192296] [33mskyward[0m: mounted system_a on /mnt/system (ext4)
+[32m[    5.192336] [33mskyward[0m: mounted system_ext_a on /mnt/system_ext (erofs)
+[32m[    5.192377] [33mskyward[0m: mounted vendor_a on /vendor (erofs)
+[32m[    5.192416] [33mskyward[0m: mounted vendor_dlkm_a on /vendor_dlkm (erofs)
+[32m[    5.201338] [33mskyward[0m: 9 device nodes given the owner their phone describes
+[32m[    5.228307] [33mskyward[0m: the installed system's version not adopted: init refused ro.build.version.release=17
+[32m[    5.230609] [33mskyward[0m: firmware on md1img not mounted: /dev/block/by-name/md1img_a holds none of erofs, ext4, f2fs (erofs: Invalid argument (os error 22); ext4: Invalid argument (os error 22); f2fs: Invalid argument (os error 22))
+[32m[    5.232918] [33mskyward[0m: persist is mounted on /mnt/vendor/persist
+[32m[    5.335877] [33mskyward[0m: loaded /lib/modules/xiaomi_touch.ko
+[32m[    5.335920] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[32m[    5.335945] [33mskyward[0m: loaded /lib/modules/mrdump.ko
+[32m[    5.335964] [33mskyward[0m: loaded /lib/modules/aee_aed.ko
+[32m[    5.335981] [33mskyward[0m: loaded /lib/modules/mmprofile.ko
+[32m[    5.335998] [33mskyward[0m: loaded /lib/modules/mtk-mmdvfs.ko
+[32m[    5.336015] [33mskyward[0m: loaded /lib/modules/mtk_dramc.ko
+[32m[    5.336032] [33mskyward[0m: loaded /lib/modules/mtk-icc-core.ko
+[32m[    5.336049] [33mskyward[0m: loaded /lib/modules/mtk-smi.ko
+[32m[    5.336068] [33mskyward[0m: loaded /lib/modules/mmqos-common.ko
+[32m[    5.336084] [33mskyward[0m: loaded /lib/modules/mtk_disp_notify.ko
+[32m[    5.336102] [33mskyward[0m: loaded /lib/modules/mtk_panel_ext.ko
+[32m[    5.336119] [33mskyward[0m: loaded /lib/modules/leds-mtk.ko
+[32m[    5.336136] [33mskyward[0m: loaded /lib/modules/clkbuf.ko
+[32m[    5.336157] [33mskyward[0m: loaded /lib/modules/system_heap.ko
+[32m[    5.336174] [33mskyward[0m: loaded /lib/modules/mtk_sync.ko
+[32m[    5.336192] [33mskyward[0m: loaded /lib/modules/mtk_slbc.ko
+[32m[    5.336208] [33mskyward[0m: loaded /lib/modules/emi-mpu.ko
+[32m[    5.336225] [33mskyward[0m: loaded /lib/modules/emi.ko
+[32m[    5.336242] [33mskyward[0m: loaded /lib/modules/mtk-smi-dbg.ko
+[32m[    5.336259] [33mskyward[0m: loaded /lib/modules/vcp_status.ko
+[32m[    5.336276] [33mskyward[0m: loaded /lib/modules/iommu_secure.ko
+[32m[    5.336293] [33mskyward[0m: loaded /lib/modules/iommu_debug.ko
+[32m[    5.336310] [33mskyward[0m: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[32m[    5.336327] [33mskyward[0m: loaded /lib/modules/mtk-mml.ko
+[32m[    5.336349] [33mskyward[0m: loaded /lib/modules/mediatek-drm.ko
+[32m[    5.336365] [33mskyward[0m: loaded /lib/modules/fts_touch_spi.ko
+[32m[    5.336383] [33mskyward[0m: loaded /lib/modules/haptic.ko
+[32m[    5.408761] [33mskyward[0m: the directory for the phone's hardware services can run
+[    5.335877] skyward: loaded /lib/modules/xiaomi_touch.ko
+[    5.335920] skyward: loaded /lib/modules/mtk-mmdvfs-debug.ko
+[    5.335945] skyward: loaded /lib/modules/mrdump.ko
+[    5.335964] skyward: loaded /lib/modules/aee_aed.ko
+[    5.335981] skyward: loaded /lib/modules/mmprofile.ko
+[    5.335998] skyward: loaded /lib/modules/mtk-mmdvfs.ko
+[    5.336015] skyward: loaded /lib/modules/mtk_dramc.ko
+[    5.336032] skyward: loaded /lib/modules/mtk-icc-core.ko
+[    5.336049] skyward: loaded /lib/modules/mtk-smi.ko
+[    5.336068] skyward: loaded /lib/modules/mmqos-common.ko
+[    5.336084] skyward: loaded /lib/modules/mtk_disp_notify.ko
+[    5.336102] skyward: loaded /lib/modules/mtk_panel_ext.ko
+[    5.336119] skyward: loaded /lib/modules/leds-mtk.ko
+[    5.336136] skyward: loaded /lib/modules/clkbuf.ko
+[    5.336157] skyward: loaded /lib/modules/system_heap.ko
+[    5.336174] skyward: loaded /lib/modules/mtk_sync.ko
+[    5.336192] skyward: loaded /lib/modules/mtk_slbc.ko
+[    5.336208] skyward: loaded /lib/modules/emi-mpu.ko
+[    5.336225] skyward: loaded /lib/modules/emi.ko
+[    5.336242] skyward: loaded /lib/modules/mtk-smi-dbg.ko
+[    5.336259] skyward: loaded /lib/modules/vcp_status.ko
+[    5.336276] skyward: loaded /lib/modules/iommu_secure.ko
+[    5.336293] skyward: loaded /lib/modules/iommu_debug.ko
+[    5.336310] skyward: loaded /lib/modules/mtk-cmdq-drv-ext.ko
+[    5.336327] skyward: loaded /lib/modules/mtk-mml.ko
+[    5.336349] skyward: loaded /lib/modules/mediatek-drm.ko
+[    5.336365] skyward: loaded /lib/modules/fts_touch_spi.ko
+[    5.336383] skyward: loaded /lib/modules/haptic.ko
+[    5.408761] skyward: the directory for the phone's hardware services can run
+[   15.877279] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   15.933073] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN

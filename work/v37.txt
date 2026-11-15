@@ -1,0 +1,7 @@
+=== 进程 ===
+=== skyward ===
+[    5.022443] skyward: clock not set: read persist's time/ats_2: No such file or directory (os error 2)
+[    5.349816] skyward: the directory for the phone's hardware services can run
+[   15.454508] skyward: service descriptions not published: the service directory did not come back
+[   35.543663] skyward: the phone's own services not all started: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod registered no android.hardware.security.keymint.IKeyMintDevice/default in 20 seconds
+[   37.628251] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default (the newer call header said: look up android.hardware.security.keymint.IKeyMintDevice/default: the other side is gone): look up android.hardware.security.keymint.IKeyMintDevice/default: the other side is gone

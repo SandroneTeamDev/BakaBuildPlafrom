@@ -1,0 +1,274 @@
+_count = 0, recharge_count = 0
+[    8.706588] read F_IC_STAT success stat=4
+[    8.706595] eoc_stat_count=0
+[    8.706602] not support psy_type to check charger parameters
+[    8.706606] get_index: value = 4315, index[0] = 2, index[1] = 2
+[    8.706618] get_index: value = 4315, index[0] = 3, index[1] = 2, new_index = 3
+[    8.706624] handle_step_charge index = 3
+[    8.706627] get_index: value = 311, index[0] = 4, index[1] = 4
+[    8.706638] get_index: value = 311, index[0] = 4, index[1] = 4, new_index = 4
+[    8.706646] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[    8.713524] connector_temp_get 0
+[    8.713536] monitor_typec_burn get typec temp=0 otg_enable=0
+[    8.715824] battcont_online_set val:919
+[    8.715832] monitor_main_connector val =919
+[    8.723508] sd 0:0:0:2: [sdc] Synchronizing SCSI cache
+[    8.725122] scsi 0:0:0:49488: Power-on or device reset occurred
+[    9.754629] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4756
+[    9.761609] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4737
+[    9.761622] check_charge_data: charge_status=1,1 
+[    9.762026] i2c_error_count_get 0
+[    9.762034] authentic_get 0
+[    9.762041] cell_supplier_get 2
+[    9.762048] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[    9.762055] check_charge_data cycle_count active reduce fv 15 mv
+[    9.762068] [CHARGE_LOOP] TYPE = [0 0 3 0], BMS = [95 4310 -75 311], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=4306, gauge_authentic=0, warm_term=0, cell=2
+[    9.762247] isc_alert_level_get:now isc:0.
+[    9.762419] soa_alert_level_get:now soa:0.
+[    9.762427] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[    9.762434] charge_done_get 0
+[    9.762444] capacity_raw_get 9216
+[    9.762453] fastcharge_mode_set 0
+[    9.762460] monitor_delay_set 30000
+[    9.762469] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[    9.762563] read F_IC_STAT success stat=4
+[    9.762570] eoc_stat_count=0
+[    9.762577] not support psy_type to check charger parameters
+[    9.762581] get_index: value = 4310, index[0] = 3, index[1] = 2
+[    9.762593] get_index: value = 4310, index[0] = 3, index[1] = 3, new_index = 3
+[    9.762599] handle_step_charge index = 3
+[    9.762602] get_index: value = 311, index[0] = 4, index[1] = 4
+[    9.762613] get_index: value = 311, index[0] = 4, index[1] = 4, new_index = 4
+[    9.762621] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[    9.769497] connector_temp_get 0
+[    9.769509] monitor_typec_burn get typec temp=0 otg_enable=0
+[    9.771791] battcont_online_set val:919
+[    9.771798] monitor_main_connector val =919
+[   10.797641] init: starting service 'logd'...
+[   10.798109] init: Created socket '/dev/socket/logd', mode 666, user 1036, group 1036
+[   10.798364] init: Created socket '/dev/socket/logdr', mode 666, user 1036, group 1036
+[   10.798611] init: Created socket '/dev/socket/logdw', mode 222, user 1036, group 1036
+[   10.798724] init: Opened file '/proc/kmsg', flags 0
+[   10.798752] init: Opened file '/dev/kmsg', flags 1
+[   10.799028] kauditd_printk_skb: 655 callbacks suppressed
+[   10.799033] audit: type=1400 audit(1262307669.604:672): avc:  denied  { read } for  pid=335 comm="recovery" scontext=u:r:recovery:s0 tcontext=u:r:charger:s0 tclass=file permissive=1
+[   10.800139] init: cpuset cgroup controller is not mounted!
+[   10.800212] init: failed to write pid to files: couldn't write 412 to /dev/cpuset/system-background/tasks: No such file or directory
+[   10.800413] KernelSU: hook_manager: unmark 412 exec /system/bin/logd
+[   10.800520] init: cannot execv('/system/bin/logd'). See the 'Debugging init' section of init's README.md for tips: Permission denied
+[   10.801073] init: starting service 'wait_for_keymaster'...
+[   10.802215] init: cpuset cgroup controller is not mounted!
+[   10.802331] audit: type=1400 audit(1262307669.608:673): avc:  denied  { sys_nice } for  pid=413 comm="init" capability=23  scontext=u:r:init:s0 tcontext=u:r:init:s0 tclass=capability permissive=1
+[   10.802348] KernelSU: hook_manager: unmark 413 exec /system/bin/wait_for_keymaster
+[   10.802916] init: Service 'logd' (pid 412) exited with status 127
+[   10.802940] init: Sending signal 9 to service 'logd' (pid 412) process group...
+[   10.803030] libprocessgroup: Successfully killed process cgroup uid 1036 pid 412 in 0ms
+[   10.804125] audit: type=1400 audit(1262307669.612:674): avc:  denied  { dac_read_search } for  pid=413 comm="wait_for_keymas" capability=2  scontext=u:r:wait_for_keymaster:s0 tcontext=u:r:wait_for_keymaster:s0 tclass=capability permissive=1
+[   10.805785] audit: type=1400 audit(1262307669.612:675): avc:  denied  { read } for  pid=413 comm="wait_for_keymas" name="libbase.so" dev="rootfs" ino=9362 scontext=u:r:wait_for_keymaster:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   10.805797] audit: type=1400 audit(1262307669.612:676): avc:  denied  { open } for  pid=413 comm="wait_for_keymas" path="/system/lib64/libbase.so" dev="rootfs" ino=9362 scontext=u:r:wait_for_keymaster:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   10.805840] audit: type=1400 audit(1262307669.612:677): avc:  denied  { getattr } for  pid=413 comm="wait_for_keymas" path="/system/lib64/libbase.so" dev="rootfs" ino=9362 scontext=u:r:wait_for_keymaster:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   10.805875] audit: type=1400 audit(1262307669.612:678): avc:  denied  { map } for  pid=413 comm="wait_for_keymas" path="/system/lib64/libbase.so" dev="rootfs" ino=9362 scontext=u:r:wait_for_keymaster:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   10.806278] init: Service 'wait_for_keymaster' (pid 413) exited with status 1
+[   10.806303] init: Sending signal 9 to service 'wait_for_keymaster' (pid 413) process group...
+[   10.806372] libprocessgroup: Successfully killed process cgroup uid 0 pid 413 in 0ms
+[   10.810656] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   10.815699] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4750
+[   10.815708] check_charge_data: charge_status=1,1 
+[   10.816113] i2c_error_count_get 0
+[   10.816121] authentic_get 0
+[   10.816128] cell_supplier_get 2
+[   10.816134] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   10.816142] check_charge_data cycle_count active reduce fv 15 mv
+[   10.816153] [CHARGE_LOOP] TYPE = [0 0 3 0], BMS = [95 4311 -75 311], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=4306, gauge_authentic=0, warm_term=0, cell=2
+[   10.816330] isc_alert_level_get:now isc:0.
+[   10.816503] soa_alert_level_get:now soa:0.
+[   10.816510] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   10.816518] charge_done_get 0
+[   10.816527] capacity_raw_get 9216
+[   10.816536] fastcharge_mode_set 0
+[   10.816543] monitor_delay_set 30000
+[   10.816552] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   10.816646] read F_IC_STAT success stat=4
+[   10.816653] eoc_stat_count=0
+[   10.816659] not support psy_type to check charger parameters
+[   10.816664] get_index: value = 4311, index[0] = 3, index[1] = 3
+[   10.816675] get_index: value = 4311, index[0] = 3, index[1] = 3, new_index = 3
+[   10.816681] handle_step_charge index = 3
+[   10.816684] get_index: value = 311, index[0] = 4, index[1] = 4
+[   10.816695] get_index: value = 311, index[0] = 4, index[1] = 4, new_index = 4
+[   10.816703] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   10.816708] CHARGER_FCC: STEP_CHARGE_VOTER,0 voting on of val=7590
+[   10.823595] connector_temp_get 0
+[   10.823603] monitor_typec_burn get typec temp=0 otg_enable=0
+[   10.825883] battcont_online_set val:919
+[   10.825890] monitor_main_connector val =919
+[   10.904340] audit: type=1400 audit(1262307669.712:679): avc:  denied  { search } for  pid=335 comm="recovery" name="323" dev="proc" ino=30469 scontext=u:r:recovery:s0 tcontext=u:r:ueventd:s0 tclass=dir permissive=1
+[   11.185270] init: starting service 'servicemanager'...
+[   11.186446] init: cpuset cgroup controller is not mounted!
+[   11.186536] init: failed to write pid to files: couldn't write 420 to /dev/cpuset/system-background/tasks: No such file or directory
+[   11.186646] KernelSU: hook_manager: unmark 420 exec /system/bin/servicemanager
+[   11.189557] audit: type=1400 audit(1262307669.996:680): avc:  denied  { read } for  pid=420 comm="servicemanager" name="libbase.so" dev="rootfs" ino=9362 scontext=u:r:servicemanager:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   11.189574] audit: type=1400 audit(1262307669.996:681): avc:  denied  { open } for  pid=420 comm="servicemanager" path="/system/lib64/libbase.so" dev="rootfs" ino=9362 scontext=u:r:servicemanager:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=1
+[   11.190051] init: Service 'servicemanager' (pid 420) exited with status 1
+[   11.190076] init: Sending signal 9 to service 'servicemanager' (pid 420) process group...
+[   11.190160] libprocessgroup: Successfully killed process cgroup uid 1000 pid 420 in 0ms
+[   11.190308] init: Command 'restart apexd' action=onrestart (<Service 'servicemanager' onrestart>:1) took 0ms and failed: service apexd not found
+[   11.190351] init: Command 'restart audioserver' action=onrestart (<Service 'servicemanager' onrestart>:2) took 0ms and failed: service audioserver not found
+[   11.190512] init: starting service 'mtk.plpath.utils.link'...
+[   11.191576] init: cpuset cgroup controller is not mounted!
+[   11.191654] KernelSU: hook_manager: unmark 421 exec /system/bin/mtk_plpath_utils
+[   11.192588] init: starting service 'gatekeeperd'...
+[   11.193681] init: cpuset cgroup controller is not mounted!
+[   11.193762] init: failed to write pid to files: couldn't write 422 to /dev/cpuset/system-background/tasks: No such file or directory
+[   11.193851] KernelSU: hook_manager: unmark 422 exec /system/bin/gatekeeperd
+[   11.196457] init: starting service 'keystore2'...
+[   11.197485] init: cpuset cgroup controller is not mounted!
+[   11.197568] init: failed to write pid to files: couldn't write 423 to /dev/cpuset/foreground/tasks: No such file or directory
+[   11.197659] KernelSU: hook_manager: unmark 423 exec /system/bin/keystore2
+[   11.197752] init: cannot execv('/system/bin/keystore2'). See the 'Debugging init' section of init's README.md for tips: Permission denied
+[   11.198113] init: Service 'gatekeeperd' (pid 422) exited with status 1
+[   11.198135] init: Sending signal 9 to service 'gatekeeperd' (pid 422) process group...
+[   11.198219] libprocessgroup: Successfully killed process cgroup uid 1000 pid 422 in 0ms
+[   11.198740] init: Service 'keystore2' (pid 423) exited with status 127
+[   11.198754] init: Sending signal 9 to service 'keystore2' (pid 423) process group...
+[   11.198807] libprocessgroup: Successfully killed process cgroup uid 1017 pid 423 in 0ms
+[   11.208017] init: processing action (persist.vendor.mtk.pl_lnk=1) from (/system/etc/init/mtk-plpath-utils.rc:4)
+[   11.208274] init: Command 'symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a' action=persist.vendor.mtk.pl_lnk=1 (/system/etc/init/mtk-plpath-utils.rc:5) took 0ms and failed: symlink() failed: File exists
+[   11.208392] init: Command 'symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b' action=persist.vendor.mtk.pl_lnk=1 (/system/etc/init/mtk-plpath-utils.rc:6) took 0ms and failed: symlink() failed: File exists
+[   11.208506] init: Service 'mtk.plpath.utils.link' (pid 421) exited with status 255 oneshot service took 0.017000 seconds in background
+[   11.208520] init: Sending signal 9 to service 'mtk.plpath.utils.link' (pid 421) process group...
+[   11.208587] libprocessgroup: Successfully killed process cgroup uid 0 pid 421 in 0ms
+[   11.251501] [awinic_haptic]aw86927_ram_work_routine enter
+[   11.255619] [awinic_haptic]aw86927_ram_loaded enter
+[   11.255628] [awinic_haptic]aw86927_ram_loaded: loaded aw8697_haptic.bin - size: 3537 bytes
+[   11.255644] [awinic_haptic]aw86927_ram_loaded: check sum pass: 0xbad0
+[   11.255655] [awinic_haptic]aw86927_container_update enter
+[   11.255660] [awinic_haptic]aw86927_haptic_raminit enter!
+[   11.255937] [awinic_haptic]aw86927_haptic_stop enter
+[   11.256190] [awinic_haptic]aw86927_haptic_wait_enter_standby: entered standby!
+[   11.256196] [awinic_haptic]aw86927_container_update: base_addr = 2048
+[   11.256201] [awinic_haptic]aw86927_set_base_addr enter!
+[   11.256905] [awinic_haptic]aw86927_set_fifo_addr enter!
+[   11.257608] [awinic_haptic]aw86927_get_fifo_addr enter!
+[   11.257884] [awinic_haptic]aw86927_get_fifo_addr: almost_empty_threshold = 1024
+[   11.258024] [awinic_haptic]aw86927_get_fifo_addr: almost_full_threshold = 1536
+[   11.258029] [awinic_haptic]aw86927_write_ram_data enter!
+[   11.258034] [awinic_haptic]aw86927_set_base_addr enter!
+[   11.341247] [awinic_haptic]aw86927_set_base_addr enter!
+[   11.424835] [awinic_haptic]aw86927_container_update: ram data check sum pass
+[   11.424840] [awinic_haptic]aw86927_haptic_raminit enter!
+[   11.425115] [awinic_haptic]aw86927_container_update exit
+[   11.425120] [awinic_haptic]aw86927_haptic_trig1_param_init enter
+[   11.425126] [awinic_haptic]aw86927_haptic_trig1_param_config enter
+[   11.427278] [awinic_haptic]aw86927_haptic_trig2_param_init enter
+[   11.427284] [awinic_haptic]aw86927_haptic_trig3_param_init enter
+[   11.427288] [awinic_haptic]aw86927_haptic_trig2_param_config enter
+[   11.429464] [awinic_haptic]aw86927_haptic_trig3_param_config enter
+[   11.431602] [awinic_haptic]aw86927_haptic_get_ram_number enter!
+[   11.431607] [awinic_haptic]aw86927_haptic_raminit enter!
+[   11.431878] [awinic_haptic]aw86927_haptic_stop enter
+[   11.432158] [awinic_haptic]aw86927_haptic_wait_enter_standby: entered standby!
+[   11.432163] [awinic_haptic]aw86927_set_base_addr enter!
+[   11.433386] [awinic_haptic]aw86927_haptic_get_ram_number: ram_version = 0x85
+[   11.433392] [awinic_haptic]aw86927_haptic_get_ram_number: first waveform addr = 0x082d
+[   11.433398] [awinic_haptic]aw86927_haptic_get_ram_number: ram_num = 11
+[   11.433402] [awinic_haptic]aw86927_haptic_raminit enter!
+[   11.433682] [awinic_haptic]aw86927_ram_loaded: ram firmware update complete!
+[   11.838623] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4756
+[   11.845584] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4756
+[   11.845593] check_charge_data: charge_status=1,1 
+[   11.846006] i2c_error_count_get 0
+[   11.846015] authentic_get 0
+[   11.846022] cell_supplier_get 2
+[   11.846029] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   11.846036] check_charge_data cycle_count active reduce fv 15 mv
+[   11.846048] [CHARGE_LOOP] TYPE = [0 0 3 0], BMS = [95 4311 -75 311], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   11.846215] isc_alert_level_get:now isc:0.
+[   11.846392] soa_alert_level_get:now soa:0.
+[   11.846399] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   11.846407] charge_done_get 0
+[   11.846417] capacity_raw_get 9216
+[   11.846427] fastcharge_mode_set 0
+[   11.846434] monitor_delay_set 30000
+[   11.846444] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   11.846538] read F_IC_STAT success stat=4
+[   11.846545] eoc_stat_count=0
+[   11.846551] not support psy_type to check charger parameters
+[   11.846555] get_index: value = 4311, index[0] = 3, index[1] = 3
+[   11.846567] get_index: value = 4311, index[0] = 3, index[1] = 3, new_index = 3
+[   11.846573] handle_step_charge index = 3
+[   11.846576] get_index: value = 311, index[0] = 4, index[1] = 4
+[   11.846586] get_index: value = 311, index[0] = 4, index[1] = 4, new_index = 4
+[   11.846595] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   11.853472] connector_temp_get 0
+[   11.853484] monitor_typec_burn get typec temp=0 otg_enable=0
+[   11.855771] battcont_online_set val:919
+[   11.855779] monitor_main_connector val =919
+[   12.260279] car[0,147,-147,147,-147] tmp:25 soc:-2 uisoc:50 vbat:0 ibat:0 baton:0 algo:1 gm3:1 0 0 0 0,boot:2
+[   12.260316] [fg_drv_update_daemon]ui_ht_gap:147 ui_lt_gap:147 sw_iavg:0 0 0 nafg_m:0 0 0
+[   12.260324] FG daemon is disabled
+[   12.260431] battery_update_routine
+[   12.260453] POWER_SUPPLY_PROP_STATUS=1
+[   12.260507] POWER_SUPPLY_PROP_STATUS=1
+[   12.260525] input_suspend_get 0
+[   12.260549] mt_usb_get_property psp:4
+[   12.260558] input_suspend_get 0
+[   12.260568] input_suspend_get 0
+[   12.262533] charger_manager_get_sic_current sic_current=12400
+[   12.264897] POWER_SUPPLY_PROP_STATUS=1
+[   12.265312] input_suspend_get 0
+[   12.265487] mt_usb_get_property psp:4
+[   12.265495] input_suspend_get 0
+[   12.265502] input_suspend_get 0
+[   12.265582] mt_usb_get_property psp:8
+[   12.265588] input_suspend_get 0
+[   12.265642] healthd: battery l=95 v=4315 t=31.1 h=2 st=2 c=-79 chg=u
+[   12.265658] healthd: battery l=95 v=4315 t=31.1 h=2 st=2 c=-79 chg=u
+[   12.268066] POWER_SUPPLY_PROP_STATUS=1
+[   12.268563] input_suspend_get 0
+[   12.268810] mt_usb_get_property psp:4
+[   12.268820] input_suspend_get 0
+[   12.268829] input_suspend_get 0
+[   12.268944] mt_usb_get_property psp:8
+[   12.268953] input_suspend_get 0
+[   12.269023] healthd: battery l=95 v=4315 t=31.1 h=2 st=2 c=-79 chg=u
+[   12.535621] tcpc_event_init_work typec attach new = 1
+[   12.890604] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4750
+[   12.897565] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4725
+[   12.897574] check_charge_data: charge_status=1,1 
+[   12.897982] i2c_error_count_get 0
+[   12.897990] authentic_get 0
+[   12.897997] cell_supplier_get 2
+[   12.898004] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   12.898011] check_charge_data cycle_count active reduce fv 15 mv
+[   12.898023] [CHARGE_LOOP] TYPE = [0 0 3 0], BMS = [95 4316 -75 311], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   12.898192] isc_alert_level_get:now isc:0.
+[   12.898364] soa_alert_level_get:now soa:0.
+[   12.898372] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   12.898379] charge_done_get 0
+[   12.898389] capacity_raw_get 9216
+[   12.898399] fastcharge_mode_set 0
+[   12.898406] monitor_delay_set 30000
+[   12.898415] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   12.898509] read F_IC_STAT success stat=4
+[   12.898516] eoc_stat_count=0
+[   12.898523] not support psy_type to check charger parameters
+[   12.898527] get_index: value = 4316, index[0] = 3, index[1] = 3
+[   12.898539] get_index: value = 4316, index[0] = 3, index[1] = 3, new_index = 3
+[   12.898545] handle_step_charge index = 3
+[   12.898548] get_index: value = 311, index[0] = 4, index[1] = 4
+[   12.898559] get_index: value = 311, index[0] = 4, index[1] = 4, new_index = 4
+[   12.898568] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   12.905441] connector_temp_get 0
+[   12.905452] monitor_typec_burn get typec temp=0 otg_enable=0
+[   12.907739] battcont_online_set val:919
+[   12.907747] monitor_main_connector val =919
+[   12.907946] PD charger event:19 2
+[   12.909671] PD charger event:15 9
+[   12.909677] pd_tcp_notifier_call [time_now.tv_sec] 12
+[   12.909686] rt-pd-manager rt-pd-manager: pd_tcp_notifier_call pd state = 9
+[   12.909931] PD charger event:10 136
+[   12.909940] pd_tcp_notifier_call: sink vbus 5000mV 100mA type(0x02)
+[   13.380232] PD charger event:19 2
+[   13.382224] PD charger event:10 136
+[   13.382235] pd_tcp_notifier_call: sink vbus 5000mV 100mA type(0x02)

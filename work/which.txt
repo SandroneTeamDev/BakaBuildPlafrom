@@ -1,0 +1,8 @@
+=== recovery 二进制大小（9.2MB=skyward, 2.6MB=原厂）===
+ls: /skyward/device.toml: No such file or directory
+-rwxr-xr-x 1 root root 2606624 1970-01-01 00:00 /system/bin/recovery
+=== binderlibs 在不在 ===
+个数: 0
+=== recovery 服务状态 ===
+running
+

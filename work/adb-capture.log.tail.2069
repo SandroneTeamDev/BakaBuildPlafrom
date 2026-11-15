@@ -1,0 +1,460 @@
+0.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4737
+[   24.412762] select_cv:cv=4435
+[   24.412771] charging_current_limit(uA) 500000 500000 300000 300000
+[   24.412781] USB set input current 500mA charging
+[   24.412888] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:500000 0 0 type:4:5 usb_unlimited:0 usbif:0 usbsm:0 aicl:-1 atm:0 bm:2 b:1 mtbf:0
+[   24.412898] do_algorithm is_basic:1
+[   24.412997] do_algorithm:old_cv=0,cv=4435, vbat_mon_en=0
+[   24.448436] mt6375-chg 11e01000.i2c:mt6375@34:chg: mt6375_dump_registers CC = 500mA, AICR = 500mA, MIVR = 4600mV, IEOC = 200mA, CV = 4430mV\x0aVBUS = 4743mV, IBUS = 415mA, VBAT = 4308mV, IBAT = 95mA, VSYS = 4313mV\x0aCHG_STAT = 0x04, CHG_STAT0 = 0xC1, CHG_STAT1 = 0x40, CHG_TOP1 = 0xB3, CHG_TOP2 = 0x43, CHG_EOC = 0x30
+[   24.448941] input_suspend_get 0
+[   24.455910] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4712
+[   24.539014] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4725
+[   24.545949] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4743
+[   24.545957] check_charge_data: charge_status=1,1 
+[   24.546349] i2c_error_count_get 0
+[   24.546355] authentic_get 0
+[   24.546360] cell_supplier_get 2
+[   24.546366] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   24.546371] check_charge_data cycle_count active reduce fv 15 mv
+[   24.546380] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4304 -56 316], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   24.546553] isc_alert_level_get:now isc:0.
+[   24.546716] soa_alert_level_get:now soa:0.
+[   24.546722] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   24.546727] charge_done_get 0
+[   24.546735] capacity_raw_get 9199
+[   24.546742] fastcharge_mode_set 0
+[   24.546747] monitor_delay_set 30000
+[   24.546754] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   24.546837] read F_IC_STAT success stat=4
+[   24.546842] eoc_stat_count=0
+[   24.546847] not support psy_type to check charger parameters
+[   24.546850] get_index: value = 4304, index[0] = 3, index[1] = 3
+[   24.546859] get_index: value = 4304, index[0] = 3, index[1] = 3, new_index = 3
+[   24.546864] handle_step_charge index = 3
+[   24.546866] get_index: value = 316, index[0] = 4, index[1] = 4
+[   24.546874] get_index: value = 316, index[0] = 4, index[1] = 4, new_index = 4
+[   24.546880] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   24.553728] connector_temp_get 0
+[   24.553737] monitor_typec_burn get typec temp=0 otg_enable=0
+[   24.555961] battcont_online_set val:919
+[   24.555967] monitor_main_connector val =919
+[   25.112195] init: starting service 'logd'...
+[   25.112736] init: Created socket '/dev/socket/logd', mode 666, user 1036, group 1036
+[   25.113088] init: Created socket '/dev/socket/logdr', mode 666, user 1036, group 1036
+[   25.113426] init: Created socket '/dev/socket/logdw', mode 222, user 1036, group 1036
+[   25.113468] init: Opened file '/proc/kmsg', flags 0
+[   25.113505] init: Opened file '/dev/kmsg', flags 1
+[   25.115192] init: cpuset cgroup controller is not mounted!
+[   25.115267] init: failed to write pid to files: couldn't write 554 to /dev/cpuset/system-background/tasks: No such file or directory
+[   25.115433] KernelSU: hook_manager: unmark 554 exec /system/bin/logd
+[   25.115521] init: cannot execv('/system/bin/logd'). See the 'Debugging init' section of init's README.md for tips: Permission denied
+[   25.116517] init: starting service 'wait_for_keymaster'...
+[   25.117980] init: cpuset cgroup controller is not mounted!
+[   25.118084] KernelSU: hook_manager: unmark 555 exec /system/bin/wait_for_keymaster
+[   25.118989] init: Service 'logd' (pid 554) exited with status 127
+[   25.119021] init: Sending signal 9 to service 'logd' (pid 554) process group...
+[   25.119134] libprocessgroup: Successfully killed process cgroup uid 1036 pid 554 in 0ms
+[   25.121417] init: Service 'wait_for_keymaster' (pid 555) exited with status 1
+[   25.121445] init: Sending signal 9 to service 'wait_for_keymaster' (pid 555) process group...
+[   25.121529] libprocessgroup: Successfully killed process cgroup uid 0 pid 555 in 0ms
+[   25.287758] input_suspend_get 0
+[   25.288162] input_suspend_get 0
+[   25.288245] get pe5 fail
+[   25.288321] get pe5 fail
+[   25.288395] get pe5 fail
+[   25.288473] mt_usb_get_property psp:4
+[   25.288480] input_suspend_get 0
+[   25.288487] input_suspend_get 0
+[   25.288534] POWER_SUPPLY_PROP_STATUS=1
+[   25.306919] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   25.448410] init: starting service 'servicemanager'...
+[   25.450040] init: cpuset cgroup controller is not mounted!
+[   25.450136] init: failed to write pid to files: couldn't write 558 to /dev/cpuset/system-background/tasks: No such file or directory
+[   25.450229] KernelSU: hook_manager: unmark 558 exec /system/bin/servicemanager
+[   25.456476] init: Service 'servicemanager' (pid 558) exited with status 1
+[   25.456508] init: Sending signal 9 to service 'servicemanager' (pid 558) process group...
+[   25.456636] libprocessgroup: Successfully killed process cgroup uid 1000 pid 558 in 0ms
+[   25.457148] init: critical process 'servicemanager' exited 4 times before boot completed
+[   25.458226] init: InitFatalReboot: signal 6
+[   25.469172] init: #00 pc 000000000012a130  /system/bin/init (android::init::InitFatalReboot(int)+104)
+[   25.469186] init: #01 pc 00000000000c2ac0  /system/bin/init (android::init::InitAborter(char const*)+48)
+[   25.469197] init: #02 pc 0000000000015980  /system/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76)
+[   25.469206] init: #03 pc 0000000000014fac  /system/lib64/libbase.so (android::base::LogMessage::~LogMessage()+360)
+[   25.469215] init: #04 pc 00000000000dd308  /system/bin/init (android::init::Service::Reap(siginfo const&)+1576)
+[   25.469223] init: #05 pc 000000000013239c  /system/bin/init (android::init::ReapOneProcess()+512)
+[   25.469231] init: #06 pc 000000000013218c  /system/bin/init (android::init::ReapAnyOutstandingChildren()+8)
+[   25.469237] init: #07 pc 00000000000fcffc  /system/bin/init (android::init::SecondStageMain(int, char**)+9300)
+[   25.469243] init: #08 pc 00000000000ab184  /system/bin/init (main+304)
+[   25.469249] init: #09 pc 0000000000081d48  /system/lib64/libc.so (__libc_init+96)
+[   25.469254] init: Reboot ending, jumping to kernel
+[   25.469763] mediatek-mml 1f800000.mmlsys_config: shutdown
+[   25.469772] mtk-extcon-usb extcon_usb: shutdown
+[   25.469776] mtk-extcon-usb extcon_usb: mtk_usb_extcon_shutdown
+[   25.469784] mt6375-chg 11e01000.i2c:mt6375@34:chg: shutdown
+[   25.469807] i2c 8-0010: shutdown
+[   25.469811] i2c 8-003e: shutdown
+[   25.469814] i2c 7-0037: shutdown
+[   25.469817] i2c 7-000d: shutdown
+[   25.469821] i2c 4-0010: shutdown
+[   25.469824] i2c 2-0036: shutdown
+[   25.469903] sd 0:0:0:2: shutdown
+[   25.469908] sd 0:0:0:1: shutdown
+[   25.469913] sd 0:0:0:0: shutdown
+[   25.469924] ufshcd-mtk 112b0000.ufshci: shutdown
+[   25.481608] arm-scmi firmware:scmi: shutdown
+[   25.481626] mtk-extcon-usb extcon_usb1: shutdown
+[   25.481633] mtk-extcon-usb extcon_usb1: mtk_usb_extcon_shutdown
+[   25.481639] mtk-extcon-usb extcon_usb1: vbus turn off
+[   25.481656] otg_enable_set 0
+[   25.481663] ------------[ cut here ]------------
+[   25.481669] unbalanced disables for regulator-dummy
+[   25.481714] WARNING: CPU: 4 PID: 1 at drivers/regulator/core.c:2892 _regulator_disable+0x74/0x48c
+[   25.481719] Modules linked in:
+[   25.481724] haptic
+[   25.481729] gpu_plaid
+[   25.481734] simtray
+[   25.481739] mi_memory
+[   25.481743] fts_touch_spi
+[   25.481748] mtk_pm_domain_disable_unused
+[   25.481753] clk_disable_unused
+[   25.481758] sec
+[   25.481763] bus_parity
+[   25.481768] emi_slb
+[   25.481772] cache_parity
+[   25.481776] uload_ind
+[   25.481781] load_track
+[   25.481786] arm_dsu_pmu
+[   25.481790] mtk_socinfo
+[   25.481795] wl2868c
+[   25.481800] fan53870
+[   25.481804] mtk_tinysys_ipi
+[   25.481809] mtk_rpmsg_mbox
+[   25.481814] zram
+[   25.481819] zsmalloc
+[   25.481824] mac80211
+[   25.481828] cfg80211
+[   25.481833] mtk_cqdma
+[   25.481837] meta
+[   25.481842] reset_ti_syscon
+[   25.481847] syscon_reboot_mode
+[   25.481851] reboot_mode
+[   25.481856] mtk_pbm
+[   25.481861] mtk_mdpm
+[   25.481865] mtk_dynamic_loading_throttling
+[   25.481870] mtk_low_battery_throttling
+[   25.481875] mtk_battery_oc_throttling
+[   25.481880] mtk_mminfra_debug
+[   25.481884] tinysys_scmi
+[   25.481889] mtk_mbox_mailbox
+[   25.481894] tcpci_late_sync
+[   25.481898] extcon_mtk_usb
+[   25.481903] leds_mtk_pwm
+[   25.481907] leds_mtk_disp
+[   25.481912] pwm_mtk_disp
+[   25.481916] pd_single_cp_manager
+[   25.481921] sc8561
+[   25.481925] mt6375_battery
+[   25.481930] pmic_lbat_service
+[   25.481935] rt_pd_manager
+[   25.481939] mtk_pep
+[   25.481944] mtk_pep20
+[   25.481949] mtk_pd_charging
+[   25.481953] mtk_pep40
+[   25.481958] mtk_pd_adapter
+[   25.481962] mtk_chg_type_det
+[   25.481967] tcpc_mt6375
+[   25.481971] mt6375_charger
+[   25.481976] mtk_charger_framework
+[   25.481981] bq28z610
+[   25.481985] mtk_charger_algorithm_class
+[   25.481990] charger_class
+[   25.481995] adapter_class
+[   25.481999] mt6375_auxadc
+[   25.482004] mt6375_adc
+[   25.482009] industrialio_triggered_buffer
+[   25.482013] kfifo_buf
+[   25.482018] isee
+[   25.482023] teeperf
+[   25.482027] device_apc_mt6983
+[   25.482032] adsp
+[   25.482036] mtk_mbox
+[   25.482041] rt6160_regulator
+[   25.482045] rt5133_regulator
+[   25.482050] mt6338_auxadc
+[   25.482054] mt6685_audclk
+[   25.482059] mt6685_core
+[   25.482063] mt6338_core
+[   25.482068] extdev_io_class
+[   25.482072] mt6375
+[   25.482077] tcpc_class
+[   25.482081] pd_dbg_info
+[   25.482086] spi_mt65xx
+[   25.482090] rtc_mt6685
+[   25.482095] i2c_mt65xx
+[   25.482099] regulator_vibrator
+[   25.482104] mtk_kpd
+[   25.482108] mtk_pmic_keys
+[   25.482112] pidmap
+[   25.482117] ufs_mediatek_dbg
+[   25.482121] phy_mtk_ufs
+[   25.482126] mtk_mmc
+[   25.482130] rpmb_mtk
+[   25.482135] mcDrvModule
+[   25.482139] ufs_mediatek_mod
+[   25.482143] rpmb
+[   25.482148] mtk_mmc_dbg
+[   25.482152] panel_l2m_38_0a_0a_dsc_cmd
+[   25.482157] mtk_mmc_autok
+[   25.482161] cqhci
+[   25.482166] blocktag
+[   25.482170] pinctrl_mtk_common_v2_debug
+[   25.482175] pinctrl_mt6373
+[   25.482180] mtk_spmi_pmic_adc
+[   25.482184] mt6373_regulator
+[   25.482189] usb_dp_selector
+[   25.482193] ps5170
+[   25.482198] mux_switch
+[   25.482203] xiaomi_touch
+[   25.482207] xhci_mtk_hcd
+[   25.482211] usb_boost
+[   25.482216] mtu3
+[   25.482220] phy_mtk_xsphy
+[   25.482225] 8250_mtk
+[   25.482229] mtk_uart_apdma
+[   25.482233] aee_rs
+[   25.482238] mediatek_drm_panel_drv
+[   25.482243] mediatek_drm_gateic
+[   25.482248] mediatek_drm
+[   25.482252] leds_mtk
+[   25.482257] clkbuf
+[   25.482261] mtk_panel_ext
+[   25.482266] mtk_mml_mt6983
+[   25.482271] mtk_mml
+[   25.482275] mtk_slbc
+[   25.482279] mdp_drv_mt6983
+[   25.482284] cmdq_helper_inf
+[   25.482288] cmdq_platform_mt6983
+[   25.482293] mtk_cmdq_drv_ext
+[   25.482298] vcp_status
+[   25.482303] system_heap
+[   25.482307] mtk_mm_heap
+[   25.482312] mtk_iommu
+[   25.482316] iommu_debug
+[   25.482320] iommu_secure
+[   25.482325] mmqos_mt6983
+[   25.482329] mmqos_common
+[   25.482334] mtk_mmdvfs_debug
+[   25.482338] mtk_mmdvfs
+[   25.482342] mmprofile
+[   25.482347] mtk_icc_core
+[   25.482352] mtk_smi_dbg
+[   25.482356] emi
+[   25.482361] emi_mpu
+[   25.482365] mtk_smi
+[   25.482370] mtk_emi
+[   25.482374] mtk_dvfsrc_regulator
+[   25.482379] mtk_dvfsrc
+[   25.482383] mtk_dramc
+[   25.482388] mt6983_dcm
+[   25.482392] mtk_dcm
+[   25.482397] pd_chk_mt6983
+[   25.482401] clk_chk_mt6983
+[   25.482406] clk_fmeter_mt6983
+[   25.482410] clk_dbg_mt6983
+[   25.482415] clk_bringup
+[   25.482419] mtk_scpsys_bringup
+[   25.482424] mtk_scpsys_mt6983
+[   25.482428] mtk_scpsys
+[   25.482432] mtk_vmm_spm
+[   25.482437] mt6363_regulator
+[   25.482441] mt6315_regulator
+[   25.482446] spmi_mtk_mpu
+[   25.482451] spmi_mtk_pmif
+[   25.482455] mtk_spmi_pmic
+[   25.482460] regmap_spmi
+[   25.482464] mtk_pmic_wrap
+[   25.482469] clk_mt6983_adsp_grp
+[   25.482473] clk_mt6983_vcodec
+[   25.482478] clk_mt6983_ccu_main
+[   25.482482] clk_mt6983_cam
+[   25.482487] clk_mt6983_img
+[   25.482492] clk_mt6983_imp_iic_wrap
+[   25.482496] clk_mt6983_mdp_grp
+[   25.482501] clk_mt6983_mm
+[   25.482505] clk_mt6983
+[   25.482510] clk_common
+[   25.482514] pinctrl_mt6983
+[   25.482519] pinctrl_mtk_v2
+[   25.482523] sec_rng
+[   25.482528] mtk_wdt
+[   25.482532] nvmem_mtk_devinfo
+[   25.482537] log_store
+[   25.482541] mtk_printk_ctrl
+[   25.482546] monitor_hang
+[   25.482550] aee_hangdet
+[   25.482555] aee_aed
+[   25.482560] mtk_disp_notify
+[   25.482564] mtk_sync
+[   25.482568] mrdump
+[   25.482573] irq_dbg
+[   25.482577] dbgtop_drm
+[   25.482582] bootprof
+[   25.482587] mkp
+[   25.482592] kernelsu(O)
+[   25.482596] 
+[   25.482606] CPU: 4 PID: 1 Comm: init Tainted: G S      W  O      5.10.269-BakaKerneldebug-v3-android12-9-g1c83c941e6fb-dirty #1
+[   25.482612] Hardware name: MT6983Z/TCZA (DT)
+[   25.482618] pstate: 62400005 (nZCv daif +PAN -UAO +TCO BTYPE=--)
+[   25.482625] pc : _regulator_disable+0x74/0x48c
+[   25.482631] lr : _regulator_disable+0x74/0x48c
+[   25.482636] sp : ffffffc00808bb10
+[   25.482641] x29: ffffffc00808bb20 
+[   25.482643] x28: ffffffd011bb0000 
+[   25.482647] 
+[   25.482654] x27: ffffffd010a36528 
+[   25.482656] x26: ffffffd011c84000 
+[   25.482660] 
+[   25.482667] x25: ffffff80c017b780 
+[   25.482669] x24: ffffff80c14df0b0 
+[   25.482673] 
+[   25.482679] x23: ffffff80c14df018 
+[   25.482681] x22: ffffff80ceb79b00 
+[   25.482685] 
+[   25.482692] x21: ffffff80cd4ee080 
+[   25.482694] x20: ffffff80c0d39800 
+[   25.482698] 
+[   25.482704] x19: ffffff80c0d39800 
+[   25.482706] x18: ffffffc008083050 
+[   25.482710] 
+[   25.482716] x17: 0000000000000000 
+[   25.482719] x16: 00000000000000d8 
+[   25.482723] 
+[   25.482729] x15: 0000000000000004 
+[   25.482732] x14: 000000000000ffff 
+[   25.482735] 
+[   25.482742] x13: ffffff81d9ef7fe8 
+[   25.482744] x12: 0000000000000003 
+[   25.482748] 
+[   25.482754] x11: 00000000ffffffff 
+[   25.482756] x10: c0000000fffeffff 
+[   25.482760] 
+[   25.482767] x9 : f6701b0f48ffcc00 
+[   25.482769] x8 : f6701b0f48ffcc00 
+[   25.482773] 
+[   25.482779] x7 : 342e35322020205b 
+[   25.482781] x6 : ffffffd011bd5e7d 
+[   25.482785] 
+[   25.482792] x5 : ffffffffffffffff 
+[   25.482793] x4 : 0000000000000000 
+[   25.482797] 
+[   25.482804] x3 : ffffffd0112ff1cd 
+[   25.482806] x2 : 0000000000000000 
+[   25.482809] 
+[   25.482816] x1 : 0000000000000001 
+[   25.482817] x0 : 0000000000000027 
+[   25.482821] 
+[   25.482828] Call trace:
+[   25.482834] _regulator_disable+0x74/0x48c
+[   25.482842] regulator_disable+0x48/0x8c
+[   25.482856] mtk_usb_extcon_shutdown+0x90/0xac [extcon_mtk_usb]
+[   25.482865] platform_drv_shutdown+0x40/0x7c
+[   25.482873] device_shutdown+0x1e8/0x494
+[   25.482883] kernel_restart+0x78/0x2b4
+[   25.482889] kernel_restart+0x0/0x2b4
+[   25.482897] el0_svc_common+0xd4/0x270
+[   25.482908] el0_svc+0x28/0x98
+[   25.482915] el0_sync_handler+0x8c/0xf0
+[   25.482921] el0_sync+0x1b8/0x1c0
+[   25.482926] ---[ end trace 1d44be3c06c470e2 ]---
+[   25.482943] mtk_battery_oc_throttling 11e01000.i2c:mt6375@34:mtk_battery_oc_throttling: shutdown
+[   25.482973] charger charger: shutdown
+[   25.482988] pmic_lbat_service 11e01000.i2c:mt6375@34:lbat_service: shutdown
+[   25.482995] mt6375-gauge 11e01000.i2c:mt6375@34:mtk_gauge: shutdown
+[   25.483602] ******** mtk_battery_shutdown!! car=[o:0,new:0,diff:0 v:0]********
+[   25.483610] mtk_dynamic_loading_throttling mtk-dynamic-loading-throttling: shutdown
+[   25.483619] mt6375-auxadc 11e01000.i2c:mt6375@34:auxadc: shutdown
+[   25.483626] mt6375-tcpc 11e01000.i2c:mt6375@34:tcpc: shutdown
+[   25.483744] mt6375_set_cc_toggling
+[   25.483768] PD charger event:10 0
+[   25.483784] pd_tcp_notifier_call: sink vbus 0mV 0mA type(0x00)
+[   25.483796] psy_charger_set_property: prop:33 1
+[   25.484172] mtk_charger_enable_power_path: enable power path = 0
+[   25.484454] PD charger event:9 0
+[   25.484465] mtk-extcon-usb extcon_usb: source vbus = 0mv
+[   25.484854] mt6685-audclk mt6685-audclk: shutdown
+[   25.484861] mtk-clock-buffer mt6685-clock_buffer: shutdown
+[   25.484868] alarmtimer alarmtimer.0.auto: shutdown
+[   25.484877] mt6685-rtc mt6685-rtc: shutdown
+[   25.486950] mt6338-auxadc mt6338-auxadc: shutdown
+[   25.486956] mt6375-adc 11e01000.i2c:mt6375@34:adc: shutdown
+[   25.486972] dummy 5-003f: shutdown
+[   25.486978] dummy 5-0064: shutdown
+[   25.486983] dummy 5-004a: shutdown
+[   25.486988] dummy 5-001a: shutdown
+[   25.486993] dummy 5-004e: shutdown
+[   25.487010] mt6338_pmic 15-006b: shutdown
+[   25.487015] i2c i2c-15: shutdown
+[   25.487021] i2c i2c-13: shutdown
+[   25.487028] sc8561_charger_pump 12-0064: shutdown
+[   25.487173] [XMCHG_SC8561_MASTER] sc8561 shutdown!
+[   25.487179] i2c i2c-12: shutdown
+[   25.487185] i2c i2c-11: shutdown
+[   25.487190] i2c i2c-10: shutdown
+[   25.487196] bq28z610 9-0055: shutdown
+[   25.487202] [XMCHG_NFG1000B] bq fuel gauge driver shutdown!
+[   25.487208] i2c i2c-9: shutdown
+[   25.487217] i2c 8-0050: shutdown
+[   25.487223] i2c 8-000c: shutdown
+[   25.487229] i2c i2c-8: shutdown
+[   25.487238] i2c 7-0054: shutdown
+[   25.487244] i2c i2c-7: shutdown
+[   25.487249] i2c 6-0040: shutdown
+[   25.487255] i2c 6-0041: shutdown
+[   25.487261] i2c 6-0063: shutdown
+[   25.487267] i2c 6-0035: shutdown
+[   25.487273] i2c 6-0034: shutdown
+[   25.487279] i2c 6-0011: shutdown
+[   25.487287] ps5170 6-0028: shutdown
+[   25.487294] i2c i2c-6: shutdown
+[   25.487299] i2c 5-0075: shutdown
+[   25.487305] i2c 5-0018: shutdown
+[   25.487313] mt6375 5-0034: shutdown
+[   25.487326] i2c i2c-5: shutdown
+[   25.487334] i2c 4-0051: shutdown
+[   25.487339] i2c i2c-4: shutdown
+[   25.487344] i2c 3-0028: shutdown
+[   25.487351] i2c i2c-3: shutdown
+[   25.487359] i2c 2-0050: shutdown
+[   25.487364] i2c i2c-2: shutdown
+[   25.487370] wl2868c-regulator 1-0035: shutdown
+[   25.487376] awinic_haptic 1-005a: shutdown
+[   25.487382] i2c 1-0042: shutdown
+[   25.487389] i2c i2c-1: shutdown
+[   25.487394] i2c i2c-0: shutdown
+[   25.487406] mmc_host mmc0: shutdown_pre
+[   25.487419] mtk-msdc 11240000.mmc: shutdown
+[   25.487437] mediatek-drm 14000000.dispsys_config: shutdown
+[   25.487444] [DISP]mtk_drm_shutdown
+[   25.487503] [DISP][E]mtk_atomic_doze_preparation connector has no crtc
+[   25.487515] mi_disp_notifier_call_chain, notify = 2
+[   25.487525] [ FTS ] fts_drm_state_chg_callback: val:2,blank:5
+[   25.487923] [mi_disp:mtk_output_dsi_disable [mediatek_drm]] [info](null) display allow_tx_lhbm = 0
+[   25.487935] panel esd irq is disable
+[   25.488040] lcm_unprepare
+[   25.505707] input_suspend_get 0
+[   25.505720] input_suspend_get 0
+[   25.512594] Vbat=4305 vbats=4283 vbus:4993 ibus:0 I=-56 T=31 uisoc:94 type:usb>usb pd:5 swchg_ibat:0 cv:4430000
+[   25.512606] input_suspend_get 0
+[   25.512615] input_suspend_get 0
+[   25.512624] input_suspend_get 0
+[   25.512636] mtk_charger_start_timer: alarm timer start:1, 35 488693231
+[   25.520049] input_suspend_get 0
+[   25.520059] input_suspend_get 0
+[   25.540650] tmp:31 (jeita:0 sm:0 cv:0 en:0) (sm:1) en:1 c:0 s:0 ov:0 sc:0 1 1 saf_cmd:-1 bat_mon:0 0
+[   25.547686] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4987
+[   25.547696] select_cv:cv=4435
+[   25.547706] charging_current_limit(uA) 500000 500000 300000 300000
+[   25.547716] USB set input current 500mA charging
+[   25.547818] m:0 chg1:-1,-1,500,500 chg2:-1,-1,0,0 dvchg1:-1 sc:500000 0 0 type:4:5 usb_unlimited:0 usbif:0 usbsm:0 aicl:-1 atm:0 bm:2 b:1 mtbf:0
+[   25.547828] do_algorithm is_basic:1
+[   25.547924] do_algorithm:old_cv=0,cv=4435, vbat_mon_en=0

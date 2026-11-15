@@ -1,0 +1,7 @@
+[   16.312703] skyward: the service directory says it is "android.os.IServiceManager"
+[   16.312894] skyward: probe [3 ints + token (new)] code 2: the call failed in the driver with error -2147483647
+[   16.313039] skyward: probe [1 int + token (classic)] code 2: the call failed in the driver with error -2147483647
+[   16.313164] skyward: probe [token only (bare)] code 2: the call failed in the driver with error -2147483647
+[   16.313285] skyward: probe [1 int + empty token] code 2: the call failed in the driver with error -2147483647
+[   16.313411] skyward: probe [empty token only] code 2: the call failed in the driver with error -2147483647
+[   16.313512] skyward: probe [nothing at all] code 2: the call failed in the driver with error -2147483647

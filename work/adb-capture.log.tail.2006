@@ -1,0 +1,300 @@
+s=file permissive=1
+[   16.237028] audit: type=1400 audit(1262308094.036:717): avc:  denied  { getattr } for  pid=335 comm="recovery" path="/proc/meminfo" dev="proc" ino=4026532101 scontext=u:r:recovery:s0 tcontext=u:object_r:proc_meminfo:s0 tclass=file permissive=1
+[   16.237552] input_suspend_get 0
+[   16.237649] audit: type=1400 audit(1262308094.036:718): avc:  denied  { search } for  pid=335 comm="recovery" name="battery" dev="sysfs" ino=70400 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_battery_supply:s0 tclass=dir permissive=1
+[   16.237660] audit: type=1400 audit(1262308094.036:719): avc:  denied  { read } for  pid=335 comm="recovery" name="type" dev="sysfs" ino=70423 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_battery_supply:s0 tclass=file permissive=1
+[   16.237671] audit: type=1400 audit(1262308094.036:720): avc:  denied  { open } for  pid=335 comm="recovery" path="/sys/devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:mtk_gauge/power_supply/battery/type" dev="sysfs" ino=70423 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_battery_supply:s0 tclass=file permissive=1
+[   16.237681] audit: type=1400 audit(1262308094.036:721): avc:  denied  { getattr } for  pid=335 comm="recovery" path="/sys/devices/platform/11e01000.i2c/i2c-5/5-0034/11e01000.i2c:mt6375@34:mtk_gauge/power_supply/battery/type" dev="sysfs" ino=70423 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_battery_supply:s0 tclass=file permissive=1
+[   16.237800] audit: type=1400 audit(1262308094.036:722): avc:  denied  { search } for  pid=335 comm="recovery" name="cp_master" dev="sysfs" ino=70705 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_ti_battery:s0 tclass=dir permissive=1
+[   16.237811] audit: type=1400 audit(1262308094.036:723): avc:  denied  { read } for  pid=335 comm="recovery" name="type" dev="sysfs" ino=70714 scontext=u:r:recovery:s0 tcontext=u:object_r:sysfs_ti_battery:s0 tclass=file permissive=1
+[   16.238192] input_suspend_get 0
+[   16.238326] get pe5 fail
+[   16.238442] get pe5 fail
+[   16.238563] get pe5 fail
+[   16.238714] mt_usb_get_property psp:4
+[   16.238723] input_suspend_get 0
+[   16.238730] input_suspend_get 0
+[   16.238778] POWER_SUPPLY_PROP_STATUS=1
+[   16.252267] [DISP]CRTC0 hold wakelock mtk_drm_crtc_atomic_resume 6217
+[   16.252281] mi_disp_notifier_call_chain, notify = 1
+[   16.252289] [ FTS ] fts_drm_state_chg_callback: val:1,blank:0
+[   16.252299] [DISP]mtk_set_first_config, set first config true
+[   16.252376] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   16.252644] mi_disp_notifier_call_chain, notify = 2
+[   16.252648] [ FTS ] fts_drm_state_chg_callback: val:2,blank:5
+[   16.252894] [mi_disp:mtk_output_dsi_disable [mediatek_drm]] [info](null) display allow_tx_lhbm = 0
+[   16.252907] panel esd irq is disable
+[   16.278947] lcm_unprepare
+[   16.354924] [ FTS ] fts_error_event_handler Received event F3 12 00 00 00 00 00 00
+[   16.404918] [ FTS ] fts_error_event_handler Received event F3 12 00 00 00 00 00 00
+[   16.415900] dsi_panel_state_count: on_times[1] off_times[1]
+[   16.415904] panel_info.bootRTCtime init!
+[   16.416103] [mi_disp:mtk_output_dsi_disable [mediatek_drm]] [info]power state:5
+[   16.416153] mi_disp_notifier_call_chain, notify = 1
+[   16.416156] [ FTS ] fts_drm_state_chg_callback: val:1,blank:5
+[   16.416159] [ FTS ] fts_drm_state_chg_callback: FB_BLANK_POWERDOWN
+[   16.416174] [ FTS ] Interrupt Disabled!
+[   16.416177] [ FTS ] fts_mode_handler: Sense OFF!
+[   16.416325] mtk_disp_tdshp_stop, line: 528
+[   16.416329] mtk_disp_c3d_stop, line: 982
+[   16.416340] mtk_disp_tdshp_stop, line: 528
+[   16.416342] mtk_disp_c3d_stop, line: 982
+[   16.416561] mtk_disp_tdshp_unprepare
+[   16.416578] mtk_disp_c3d_unprepare, line: 1021
+[   16.416583] mtk_dmdp_aal_unprepare
+[   16.416628] [lh]debug for l2m_38_0a_0a_dsc_cmd lcm lcm_panel_poweroff  ctx->prepared 0 
+[   16.419679] lcm_panel_vci_disable +
+[   16.419705] lcm_panel_vci_disable regulator_is_enabled = 1
+[   16.419728] lcm_panel_vci_disable -
+[   16.421731] lcm_panel_vddi_disable +
+[   16.421749] lcm_panel_vddi_disable regulator_is_enabled = 1
+[   16.421769] lcm_panel_vddi_disable -
+[   16.424489] [mml]mml opp 0: 229MHz\x09575000
+[   16.424492] [mml]mml opp 1: 273MHz\x09600000
+[   16.424495] [mml]mml opp 2: 436MHz\x09650000
+[   16.424497] [mml]mml opp 3: 624MHz\x09725000
+[   16.424500] [mml]mml opp 4: 688MHz\x09750000
+[   16.424589] [mml][err]sys_unprepare fail to find task
+[   16.424598] [mml][err]sys_unprepare fail to find task
+[   16.424616] mtk_disp_tdshp_unprepare
+[   16.424631] mtk_disp_c3d_unprepare, line: 1021
+[   16.424636] mtk_dmdp_aal_unprepare
+[   16.424682] [mml][err]sys_unprepare fail to find task
+[   16.424686] [mml][err]sys_unprepare fail to find task
+[   16.424764] [DISP][E]mtk_drm_crtc_release_fence no session for CRTC0
+[   16.424768] [DISP]CRTC0 release wakelock mtk_drm_crtc_suspend 6799
+[   16.424774] [DISP]CRTC0 hold wakelock mtk_drm_crtc_atomic_resume 6217
+[   16.424784] [DISP]mtk_dsi_set_mmclk_by_datarate_V2, data_rate=1360, mmclk=178 dual=1
+[   16.424795] [DISP]mtk_dsi_set_mmclk_by_datarate_V2, data_rate=1360, mmclk=178 dual=1
+[   16.425043] mtk_disp_tdshp_prepare
+[   16.426237] mtk_dmdp_aal_prepare
+[   16.427960] mtk_disp_tdshp_prepare
+[   16.429173] mtk_dmdp_aal_prepare
+[   16.430784] [cmdq] cmdq_util_enable_disp_va
+[   16.430966] mtk_disp_tdshp_config, line: 411
+[   16.430969] mtk_disp_tdshp_start, line: 520
+[   16.430988] mtk_disp_c3d_config, line: 946
+[   16.430991] mtk_disp_c3d_start, line: 963
+[   16.431258] [disp_aal]Cannot find LED node from dts
+[   16.431261] [disp_aal]get pwm cust info fail
+[   16.431264] [disp_aal]disp_aal_get_cust_led mode=0
+[   16.431273] [DISP]mtk_cm_config111
+[   16.431320] mtk_disp_tdshp_config, line: 411
+[   16.431324] mtk_disp_tdshp_start, line: 520
+[   16.431334] mtk_disp_c3d_config, line: 946
+[   16.431337] mtk_disp_c3d_start, line: 963
+[   16.431523] [disp_aal]Cannot find LED node from dts
+[   16.431526] [disp_aal]get pwm cust info fail
+[   16.431529] [disp_aal]disp_aal_get_cust_led mode=0
+[   16.431535] [DISP]mtk_cm_config111
+[   16.431684] [DISP]mtk_dsc_config+ pad_num:0
+[   16.431689] [DISP]L2M SDC dsc config
+[   16.431812] lcm_prepare
+[   16.431814] lcm_panel_vddi_enable +
+[   16.431836] lcm_panel_vddi_enable regulator_is_enabled = 0, vaud18_start_up = 0
+[   16.432696] lcm_panel_vddi_enable -
+[   16.434682] [wdtk] kick watchdog
+[   16.442715] lcm_panel_vci_enable +
+[   16.442734] lcm_panel_vci_enable regulator_is_enabled = 0, vibr_start_up = 0
+[   16.443081] lcm_panel_vci_enable -
+[   16.475158] lcm_panel_init: +, dynamic_fps = 60
+[   16.602052] lcm_panel_init: -
+[   16.602273] [mi_disp:mi_dsi_display_wakeup_pending_doze_work [mediatek_drm]] [info]pending_doze_cnt = 0
+[   16.602279] lcm_enable: +
+[   16.602282] lcm_enable: -
+[   16.602285] clear pending esd irq
+[   16.602293] panel esd irq is enable
+[   16.602296] mi_disp_notifier_call_chain, notify = 1
+[   16.602300] [ FTS ] fts_drm_state_chg_callback: val:1,blank:0
+[   16.602303] [ FTS ] fts_drm_state_chg_callback: FB_BLANK_UNBLANK
+[   16.602312] [ FTS ] System resetting...
+[   16.602329] [ESD] err flag pin level is normal
+[   16.622570] [ FTS ] System reset DONE!
+[   16.622797] [mi_disp:mi_disp_lhbm_fod_allow_tx_lhbm [mediatek_drm]] [info](null) display allow_tx_lhbm = 1
+[   16.622808] [ FTS ] FW VER = 0029
+[   16.622813] [ FTS ] SVN REV = 5040
+[   16.622816] [ FTS ] CONFIG VER = 0014
+[   16.622820] [ FTS ] CONFIG PROJECT ID = 0000
+[   16.622823] [ FTS ] CX VER = FFFF
+[   16.622827] [ FTS ] CX PROJECT ID = 0000
+[   16.622831] [ FTS ] AFE VER: CFG = 02 - CX = 02 - PANEL = 02
+[   16.622835] [ FTS ] Protocol = 06
+[   16.623043] [mi_disp:mi_disp_lhbm_fod_allow_tx_lhbm [mediatek_drm]] [info]primary display wake up local disp_fod kthread
+[   16.623046] [ FTS ] Release Info = 14 12 00 00 00 00 00 00 FF FF FF FF 26 79 4A 4C 
+[   16.623051] [ FTS ] Screen Resolution = 3199 x 1439
+[   16.623055] [ FTS ] Touch Resolution = 14399 x 31999
+[   16.623103] [ FTS ] fts_mode_handler: Screen ON...
+[   16.623114] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   16.623118] [ FTS ] fts_mode_handler: Sense ON
+[   16.623199] [ FTS ] fts_write_charge_status charging_status:2
+[   16.636265] [ FTS ] Interrupt Enabled!
+[   16.636392] [ FTS ] fts_status_event_handler Mutual negative detect Force cal = 01 00 00 00 00 02
+[   16.636396] [ FTS ] fts_status_event_handler Echo event of command = A0 00 01 00 00 01
+[   16.636399] [ FTS ] fts_status_event_handler Echo event of command = A2 03 00 00 00 00
+[   16.638605] enable_touchraw_store,0
+[   16.638632] skyward: wrote 0 to /sys/class/touch/touch_dev/enable_touch_raw for the touchscreen
+[   16.639057] [awinic_haptic]aw86927_haptic_upload_lra write zero to trim_lra!
+[   16.639272] [awinic_haptic]aw86927_haptic_cont_get_f0 enter
+[   16.639275] [awinic_haptic]aw86927_haptic_stop enter
+[   16.639517] [awinic_haptic]aw86927_haptic_wait_enter_standby: entered standby!
+[   16.639892] [awinic_haptic]aw86927_haptic_vbat_mode_config enter!
+[   16.640131] [awinic_haptic]aw86927_haptic_play_mode: enter cont mode
+[   16.640371] [awinic_haptic]aw86927_haptic_bst_mode_config enter!
+[   16.640374] [awinic_haptic]aw86927_haptic_bst_mode_config haptic bst mode = bypass
+[   16.640612] [awinic_haptic]aw86927_haptic_f0_detect enter!
+[   16.641220] [awinic_haptic]aw86927_haptic_auto_break_mode enter!
+[   16.662986] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.665665] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.668335] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.670992] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.673659] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.676334] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.678992] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.681666] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.684332] [awinic_haptic]aw86927_haptic_wait_enter_standby: wait for standby
+[   16.686992] [awinic_haptic]aw86927_haptic_wait_enter_standby: entered standby!
+[   16.687001] [awinic_haptic]aw86927_haptic_read_lra_f0 enter
+[   16.687300] [awinic_haptic]aw86927_haptic_read_lra_f0 lra_f0=1705
+[   16.687308] [awinic_haptic]aw86927_haptic_read_cont_f0 enter
+[   16.687605] [awinic_haptic]aw86927_haptic_read_cont_f0 cont_f0=1728
+[   16.687615] [awinic_haptic]aw86927_haptic_vbat_mode_config enter!
+[   16.688165] [awinic_haptic]aw86927_haptic_f0_detect enter!
+[   16.688444] [awinic_haptic]aw86927_haptic_auto_break_mode enter!
+[   16.695193] skyward: the pages speak Hans, the language chosen, and the locale named is zh-CN
+[   16.695507] binder: 335:335 transaction call to 0:0 failed 2/29189/-22, code 7 size 164-0 line 3166
+[   16.718746] [ FTS ] fts_status_event_handler Echo event of command = A2 02 01 00 00 00
+[   16.785482] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   16.785745] leds_mtk led_debug_log(174) :[Light] Set lcd-backlight directly T:16.785,L:9397 L:9397 map:2349    
+[   16.785776] hbm_times[0],en[1] off[0]
+[   16.785790] lcm_setbacklight_cmdq 301 1 45
+[   16.786334] input_suspend_get 0
+[   16.786875] input_suspend_get 0
+[   16.787011] get pe5 fail
+[   16.787134] get pe5 fail
+[   16.787256] get pe5 fail
+[   16.787458] mt_usb_get_property psp:4
+[   16.787468] input_suspend_get 0
+[   16.787477] input_suspend_get 0
+[   16.787550] POWER_SUPPLY_PROP_STATUS=1
+[   16.822525] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   17.115051] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4737
+[   17.122008] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4750
+[   17.122016] check_charge_data: charge_status=1,1 
+[   17.122409] i2c_error_count_get 0
+[   17.122417] authentic_get 0
+[   17.122425] cell_supplier_get 2
+[   17.122432] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   17.122439] check_charge_data cycle_count active reduce fv 15 mv
+[   17.122451] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4309 -94 316], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   17.122620] isc_alert_level_get:now isc:0.
+[   17.122787] soa_alert_level_get:now soa:0.
+[   17.122795] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   17.122803] charge_done_get 0
+[   17.122813] capacity_raw_get 9199
+[   17.122824] fastcharge_mode_set 0
+[   17.122831] monitor_delay_set 30000
+[   17.122841] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   17.122934] read F_IC_STAT success stat=4
+[   17.122941] eoc_stat_count=0
+[   17.122949] not support psy_type to check charger parameters
+[   17.122953] get_index: value = 4309, index[0] = 3, index[1] = 3
+[   17.122965] get_index: value = 4309, index[0] = 3, index[1] = 3, new_index = 3
+[   17.122972] handle_step_charge index = 3
+[   17.122975] get_index: value = 316, index[0] = 4, index[1] = 4
+[   17.122986] get_index: value = 316, index[0] = 4, index[1] = 4, new_index = 4
+[   17.122994] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   17.129866] connector_temp_get 0
+[   17.129877] monitor_typec_burn get typec temp=0 otg_enable=0
+[   17.132174] battcont_online_set val:919
+[   17.132182] monitor_main_connector val =919
+[   17.788703] input_suspend_get 0
+[   17.789239] input_suspend_get 0
+[   17.789371] get pe5 fail
+[   17.789489] get pe5 fail
+[   17.789609] get pe5 fail
+[   17.789729] mt_usb_get_property psp:4
+[   17.789739] input_suspend_get 0
+[   17.789749] input_suspend_get 0
+[   17.789828] POWER_SUPPLY_PROP_STATUS=1
+[   17.801310] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   17.967590] [ FTS ]  fts_enter_pointer_event_handler :  Event 0x13 - Press ID[0] type = 1
+[   18.031587] [ FTS ]  fts_leave_pointer_event_handler :  Event 0x33 - release ID[0] type = 1
+[   18.038424] binder: 335:518 transaction call to 0:0 failed 3/29189/-22, code 2 size 192-0 line 3166
+[   18.057184] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.057475] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default: the other side is gone
+[   18.080789] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.104529] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.124178] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.142432] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.153172] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.163817] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.171010] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4762
+[   18.177969] mt6375-chg 11e01000.i2c:mt6375@34:chg: get mt6375 charger status=4 vbus = 4756
+[   18.177979] check_charge_data: charge_status=1,1 
+[   18.178380] i2c_error_count_get 0
+[   18.178388] authentic_get 0
+[   18.178395] cell_supplier_get 2
+[   18.178402] last diff_fv_val:15, clear diff_fv_val as 0 to start next time
+[   18.178410] check_charge_data cycle_count active reduce fv 15 mv
+[   18.178422] [CHARGE_LOOP] TYPE = [5 0 3 0], BMS = [94 4316 -33 316], FULL = [1 0 0 0 0], thermal_level=0, FFC = 0, sw_cv=0, gauge_authentic=0, warm_term=0, cell=2
+[   18.178599] isc_alert_level_get:now isc:0.
+[   18.178765] soa_alert_level_get:now soa:0.
+[   18.178773] [monitor_isc_and_soa_charge]:isc_alert_level=0, soa_alert_level=0
+[   18.178780] charge_done_get 0
+[   18.178791] capacity_raw_get 9199
+[   18.178801] fastcharge_mode_set 0
+[   18.178809] monitor_delay_set 30000
+[   18.178819] check_full_recharge diff_fv_val = 15, iterm = 200, iterm_effective = 200, fv_effective = 4435, full_count = 0, recharge_count = 0
+[   18.178912] read F_IC_STAT success stat=4
+[   18.178919] eoc_stat_count=0
+[   18.178926] not support psy_type to check charger parameters
+[   18.178931] get_index: value = 4316, index[0] = 3, index[1] = 3
+[   18.178943] get_index: value = 4316, index[0] = 3, index[1] = 3, new_index = 3
+[   18.178949] handle_step_charge index = 3
+[   18.178953] get_index: value = 316, index[0] = 4, index[1] = 4
+[   18.178964] get_index: value = 316, index[0] = 4, index[1] = 4, new_index = 4
+[   18.178972] handle_jeita_charge index = 4,jeita_chg_fcc = 12400
+[   18.180290] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.185846] connector_temp_get 0
+[   18.185856] monitor_typec_burn get typec temp=0 otg_enable=0
+[   18.188150] battcont_online_set val:919
+[   18.188158] monitor_main_connector val =919
+[   18.196783] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.213281] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.229756] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.246263] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.262758] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.279253] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.295769] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.312259] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.328734] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.345231] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.361730] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.378219] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.394725] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.411222] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.427727] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.444222] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.460717] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.477202] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.493704] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.510203] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.526672] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.543184] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.559678] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.576188] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.592674] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.609168] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.625652] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.642151] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0
+[   18.731951] sd 0:0:0:2: [sdc] Synchronizing SCSI cache
+[   18.791045] input_suspend_get 0
+[   18.791562] input_suspend_get 0
+[   18.791688] get pe5 fail
+[   18.791804] get pe5 fail
+[   18.791945] get pe5 fail
+[   18.792064] mt_usb_get_property psp:4
+[   18.792073] input_suspend_get 0
+[   18.792083] input_suspend_get 0
+[   18.792152] POWER_SUPPLY_PROP_STATUS=1
+[   18.805730] [DISP]mtk_crtc_update_ddp_state frame:0 correct invalid hrt to:4, mode:0->0

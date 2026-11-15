@@ -1,0 +1,14 @@
+=== 探针结果 ===
+[   15.428924] skyward: the service directory says it is "android.os.IServiceManager"
+[   15.429071] skyward: directory code 1: the call failed in the driver with error -2147483647
+[   15.429184] skyward: directory code 2: the call failed in the driver with error -2147483647
+[   15.429287] skyward: directory code 3: the call failed in the driver with error -2147483647
+[   15.429393] skyward: directory code 4: the call failed in the driver with error -2147483647
+[   15.429494] skyward: directory code 5: the call failed in the driver with error -2147483647
+[   15.429601] skyward: directory code 6: the call failed in the driver with error -2147483647
+[   15.429707] skyward: directory code 7: the call failed in the driver with error -2147483647
+[   15.429803] skyward: directory code 8: the call failed in the driver with error -2147483647
+[   15.429901] skyward: directory code 9: the call failed in the driver with error -2147483647
+[   15.430004] skyward: directory code 10: the call failed in the driver with error -2147483647
+[   15.430107] skyward: directory code 11: the call failed in the driver with error -2147483647
+[   15.430209] skyward: directory code 12: the call failed in the driver with error -2147483647

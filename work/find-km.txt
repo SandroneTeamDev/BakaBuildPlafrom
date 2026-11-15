@@ -1,0 +1,13 @@
+=== 全盘找 keymint ndk 库 ===
+/system/etc/vintf/manifest/android.hardware.security.keymint-service.beanpod.xml
+/mnt/system/system/lib64/android.hardware.security.keymint-V1-cpp.so
+/mnt/system/system/lib64/lib_android_keymaster_keymint_utils_fake_latest.so
+/mnt/system/system/lib64/libkeymint_fake_latest.so
+/mnt/system/system/lib64/libkeymint_support.so
+/mnt/system/system/lib64/android.hardware.security.keymint-V5-ndk.so
+/apex/com.android.vndk.v31/lib64/android.hardware.security.keymint-V1-ndk_platform.so
+/apex/com.android.vndk.v31/lib/android.hardware.security.keymint-V1-ndk_platform.so
+/vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod
+/vendor/etc/init/android.hardware.security.keymint-service.beanpod.rc
+/vendor/etc/vintf/manifest/android.hardware.security.keymint-service.beanpod.xml
+/vendor/lib64/lib_android_keymaster_keymint_utils.so

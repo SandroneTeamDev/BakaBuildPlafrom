@@ -1,0 +1,25 @@
+=== critical / reboot 记录 ===
+[    2.383993] initcall init_module.cfi_jt+0x0/0x8 [syscon_reboot_mode] returned 0 after 709 usecs
+[    2.384053] init: Loaded kernel module /lib/modules/syscon-reboot-mode.ko
+[    3.631296] syscon_reboot_mode
+[    3.631301] reboot_mode
+[    5.070065] init: Service 'logd' (pid 350) exited with status 1
+[    5.073154] init: Service 'wait_for_keymaster' (pid 353) exited with status 1
+[    5.125727] init: Service 'exec 4 (/system/bin/mtk_plpath_utils)' (pid 354) exited with status 255 waiting took 0.054000 seconds
+[    5.141756] init: Service 'mtk.plpath.utils.link' (pid 360) exited with status 255 oneshot service took 0.014000 seconds in background
+[   10.074333] init: Service 'logd' (pid 436) exited with status 1
+[   10.075742] init: Service 'wait_for_keymaster' (pid 437) exited with status 1
+[   15.080709] init: Service 'logd' (pid 439) exited with status 1
+[   15.081469] init: Service 'wait_for_keymaster' (pid 440) exited with status 1
+[   20.088356] init: Service 'logd' (pid 441) exited with status 1
+[   20.089697] init: Service 'wait_for_keymaster' (pid 442) exited with status 1
+[   25.097135] init: Service 'logd' (pid 457) exited with status 1
+[   25.098525] init: Service 'wait_for_keymaster' (pid 458) exited with status 1
+[   30.105414] init: Service 'logd' (pid 459) exited with status 1
+[   30.106855] init: Service 'wait_for_keymaster' (pid 460) exited with status 1
+[   35.113545] init: Service 'logd' (pid 461) exited with status 1
+[   35.114918] init: Service 'wait_for_keymaster' (pid 462) exited with status 1
+=== 最后的 dmesg 时间 ===
+[   38.877393] POWER_SUPPLY_PROP_STATUS=1
+[   38.910764] POWER_SUPPLY_PROP_STATUS=1
+[   38.944166] POWER_SUPPLY_PROP_STATUS=1

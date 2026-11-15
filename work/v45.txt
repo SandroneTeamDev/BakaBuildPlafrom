@@ -1,0 +1,17 @@
+=== 进程 ===
+root           279     2       0      0 teei_switch_fn      0 S [teei_switch_thr]
+root           280     2       0      0 teei_bdrv_fn        0 S [teei_bdrv_threa]
+root           281     2       0      0 teei_log_fn         0 S [teei_log_thread]
+=== 日志 ===
+[   42.275336] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default (the newer call header said: look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647; the classic one said: look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647): look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647
+[   42.421231] skyward: the data partition stays closed: look up android.hardware.security.keymint.IKeyMintDevice/default (the newer call header said: look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647; the classic one said: look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647): look up android.hardware.security.keymint.IKeyMintDevice/default: the call failed in the driver with error -2147483647
+[   42.628871] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 478 ended: exit status: 1
+[   43.645556] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 480 ended: exit status: 1
+[   44.663775] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 481 ended: exit status: 1
+[   45.681093] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 482 ended: exit status: 1
+[   46.697483] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 485 ended: exit status: 1
+[   47.713810] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 486 ended: exit status: 1
+[   48.729921] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 487 ended: exit status: 1
+[   49.745962] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 488 ended: exit status: 1
+=== TA 文件 ===
+22

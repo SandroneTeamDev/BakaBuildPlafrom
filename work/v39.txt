@@ -1,0 +1,6 @@
+=== 进程 ===
+system         375     1 10873068  5556 do_epoll_wait       0 S servicemanager.real
+=== 解密相关 ===
+[    5.385205] skyward: the directory for the phone's hardware services can run
+[   15.515840] skyward: service descriptions not published: the service directory did not come back
+[   35.620274] skyward: the phone's own services not all started: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod registered no android.hardware.security.keymint.IKeyMintDevice/default in 20 seconds

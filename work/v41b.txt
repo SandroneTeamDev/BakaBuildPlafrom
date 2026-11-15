@@ -1,0 +1,13 @@
+=== 诊断 ===
+[   16.233076] skyward: the service directory says it is "android.os.IServiceManager"
+=== 全部 skyward ===
+[   18.364117] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 430 ended: exit status: 1
+[   19.372515] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 431 ended: exit status: 1
+[   20.380841] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 432 ended: exit status: 1
+[   21.389327] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 435 ended: exit status: 1
+[   22.397742] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 436 ended: exit status: 1
+[   23.406053] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 437 ended: exit status: 1
+[   24.414369] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 438 ended: exit status: 1
+[   25.422743] skyward: /vendor/bin/hw/android.hardware.security.keymint@1.0-service.beanpod: pid 439 ended: exit status: 1
+=== 进程 ===
+system         372     1 10920172  5900 do_epoll_wait       0 S servicemanager.real
