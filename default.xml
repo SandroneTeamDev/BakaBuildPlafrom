@@ -19,8 +19,8 @@
   
   <!-- === 设备树与恢复 (Device Tree / TWRP) === -->
   <project name="BakaBuildPlafrom" path="recovery/opd2101-twrp"  revision="TWRP-tree-opd2101" />
-  <project name="BakaBuildPlafrom" path="recovery/daimier-twrp"  revision="TWRP-tree-daimier" />
-
+  <project name="BakaBuildPlafrom" path="recovery/daimier-skyward"  revision="skyward-daumier" />
+  
   <!-- === ROM 源码树 (LineageOS) === -->
   <project name="BakaBuildPlafrom" path="devicetree/lineage-23-opd2101" revision="LineageOSTree-23-opd2101" />
   <project name="BakaBuildPlafrom" path="devicetree/lineage-23-daimier" revision="LineageOSTree-23-daimier" />
