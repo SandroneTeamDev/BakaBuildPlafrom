@@ -4,7 +4,7 @@
   <remote name="SandroneDevTeam" fetch="git@github.com:SandroneTeamDev" />
   
   <!-- 默认属性：sync-j=24 表示默认24个并发下载，sync-c=true 只拉取指定分支，节省带宽 -->
-  <default revision="main" remote="SandroneDevTeam" sync-j="24" sync-c="true" />
+  <default revision="main" remote="origin" sync-j="24" sync-c="true" />
 
   <!-- === 内核相关 (Kernel) === -->
   <project name="BakaBuildPlafrom" path="kernel/6.12-lisa"      revision="bringup-6.12-lisa" />
