@@ -62,11 +62,9 @@ jobs:
           rm -rf /tmp/susfs4ksu
           git clone --depth=1 -b gki-android12-5.10 https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
 
-          # 1. 拷贝 SUSFS 核心源码
           cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
           cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
 
-          # 2. 打 SUSFS 内核主补丁
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
           echo "正在应用 SUSFS 主补丁: $MAIN_PATCH"
           patch -p1 < "$MAIN_PATCH"
@@ -75,39 +73,9 @@ jobs:
           ls fs/ | grep -i susfs || true
           ls include/ | grep -i susfs || true
 
-      - name: 强制注入内核配置 (对齐 build.sh 输出目录)
-        working-directory: ./common
+      - name: 注入 KSU/SUSFS 配置到 defconfig fragment 并编译
         run: |
           set -e
-          export OUT_DIR=../out/android12-5.10/common
-          mkdir -p "$OUT_DIR"
-
-          # 注意：不带 LLVM=1，此步仅生成 .config，用系统 gcc 即可
-          make ARCH=arm64 O="$OUT_DIR" gki_defconfig
-
-          scripts/config --file "$OUT_DIR/.config" \
-            -e KSU -e KPROBES -e KRETPROBES -e EXT4_FS -e HAVE_SYSCALL_TRACEPOINTS
-
-          if [ "${{ inputs.enable_susfs }}" = "true" ]; then
-            scripts/config --file "$OUT_DIR/.config" \
-              -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
-              -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
-              -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
-              -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
-              -d KSU_SUSFS_SUS_SU
-          fi
-
-          make ARCH=arm64 O="$OUT_DIR" olddefconfig
-
-          echo "==== 配置确认 ===="
-          grep "CONFIG_KSU=" "$OUT_DIR/.config" || true
-          grep "CONFIG_KSU_SUSFS=" "$OUT_DIR/.config" || true
-
-      - name: 编译Kernel
-        run: |
-          # 清理上次失败残留，避免半成品干扰
-          rm -rf out/android12-5.10/common
-
           BASE_LV="${{ inputs.base_localversion }}"
           USER_LV="${{ inputs.localversion }}"
           if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
@@ -115,8 +83,41 @@ jobs:
           fi
           export LTO=thin
           export BUILD_CONFIG=common/build.config.gki.aarch64
-          export SKIP_DEFCONFIG=1
+
+          # 关键：把配置直接写进 GKI defconfig fragment，让 build.sh 自己生成 .config
+          DEFCONFIG_FILE=common/arch/arm64/configs/gki_defconfig
+          echo "追加 KSU/SUSFS 配置到 $DEFCONFIG_FILE"
+          cat >> "$DEFCONFIG_FILE" <<'EOF'
+CONFIG_KSU=y
+CONFIG_KPROBES=y
+CONFIG_KRETPROBES=y
+CONFIG_EXT4_FS=y
+CONFIG_HAVE_SYSCALL_TRACEPOINTS=y
+EOF
+          if [ "${{ inputs.enable_susfs }}" = "true" ]; then
+            cat >> "$DEFCONFIG_FILE" <<'EOF'
+CONFIG_KSU_SUSFS=y
+CONFIG_KSU_SUSFS_SUS_PATH=y
+CONFIG_KSU_SUSFS_SUS_MOUNT=y
+CONFIG_KSU_SUSFS_SUS_KSTAT=y
+CONFIG_KSU_SUSFS_SPOOF_UNAME=y
+CONFIG_KSU_SUSFS_ENABLE_LOG=y
+CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y
+CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y
+CONFIG_KSU_SUSFS_OPEN_REDIRECT=y
+# CONFIG_KSU_SUSFS_SUS_SU is not set
+EOF
+          fi
+
+          echo "==== fragment 尾部确认 ===="
+          tail -20 "$DEFCONFIG_FILE"
+
+          # 不用 SKIP_DEFCONFIG，让 build.sh 完整跑 defconfig + olddefconfig + LTO
           bash build/build.sh
+
+          echo "==== 最终 .config 确认 ===="
+          grep "CONFIG_KSU=" out/android12-5.10/common/.config || true
+          grep "CONFIG_KSU_SUSFS=" out/android12-5.10/common/.config || true
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
