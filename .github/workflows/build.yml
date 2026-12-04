@@ -1,0 +1,171 @@
+name: 构建 5.10-EOL 内核
+
+on:
+  workflow_dispatch:
+    inputs:
+      defconfig:
+        description: 'Defconfig'
+        required: true
+        default: 'gki_defconfig'
+      base_localversion:
+        description: '初始版本号（留空则沿用 defconfig 里已写的 CONFIG_LOCALVERSION）'
+        required: false
+        default: ''
+      localversion:
+        description: '追加后缀（拼在 base 后面）'
+        required: false
+        default: ''
+      enable_kernelsu:
+        description: '启用 KernelSU (BakaSU)'
+        type: boolean
+        required: true
+        default: true
+      kernelsu_repo:
+        description: 'KernelSU 仓库地址'
+        required: false
+        default: 'https://github.com/Baka-SU/BakaSU'
+      kernelsu_branch:
+        description: 'KernelSU 分支/Tag'
+        required: false
+        default: 'main'
+      enable_susfs:
+        description: '启用 susfs4ksu（依赖 KernelSU）'
+        type: boolean
+        required: true
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 校验输入
+        run: |
+          if [ "${{ inputs.enable_susfs }}" = "true" ] && [ "${{ inputs.enable_kernelsu }}" != "true" ]; then
+            echo "::error::susfs4ksu 依赖 KernelSU，请同时开启 enable_kernelsu"
+            exit 1
+          fi
+
+      - name: 拉取内核源码
+        uses: actions/checkout@v4
+        with:
+          ref: kernel-5.10-EOL
+          fetch-depth: 0
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl bc bison flex libssl-dev libelf-dev \
+            build-essential zlib1g-dev libncurses5-dev liblz4-tool lzop \
+            python3 python-is-python3 patch rsync
+
+      - name: 配置 AOSP Clang
+        run: |
+          mkdir -p $GITHUB_WORKSPACE/toolchain
+          cd $GITHUB_WORKSPACE/toolchain
+          curl -LO https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz
+          tar -xzf clang-r416183b.tar.gz
+          rm clang-r416183b.tar.gz
+          echo "$GITHUB_WORKSPACE/toolchain/clang-r416183b/bin" >> $GITHUB_PATH
+
+      - name: 集成 KernelSU
+        if: ${{ inputs.enable_kernelsu }}
+        run: |
+          set -e
+          rm -rf KernelSU
+          git clone --depth=1 -b "${{ inputs.kernelsu_branch }}" \
+            "${{ inputs.kernelsu_repo }}" KernelSU || \
+            git clone --depth=1 "${{ inputs.kernelsu_repo }}" KernelSU
+
+          if ! grep -q 'obj-$(CONFIG_KSU)' Makefile; then
+            echo 'obj-$(CONFIG_KSU) += KernelSU/kernel/' >> Makefile
+          fi
+
+          if ! grep -q 'KernelSU/Kconfig' Kconfig; then
+            if   [ -f KernelSU/Kconfig ];        then echo 'source "KernelSU/Kconfig"'        >> Kconfig
+            elif [ -f KernelSU/kernel/Kconfig ]; then echo 'source "KernelSU/kernel/Kconfig"' >> Kconfig
+            fi
+          fi
+
+          scripts/config --file arch/arm64/configs/${{ inputs.defconfig }} -e KSU
+
+      - name: 集成 susfs4ksu
+        if: ${{ inputs.enable_susfs }}
+        run: |
+          set -e
+          rm -rf /tmp/susfs4ksu
+          git clone --depth=1 -b gki-android12-5.10 \
+            https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
+
+          [ -d /tmp/susfs4ksu/kernel_patches/fs ]      && cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
+          [ -d /tmp/susfs4ksu/kernel_patches/include ] && cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
+
+          MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
+          if [ -z "$MAIN_PATCH" ]; then
+            echo "::error::未找到 susfs 主补丁 50_add_susfs_*.patch"
+            exit 1
+          fi
+          patch -p1 < "$MAIN_PATCH"
+
+          if [ -d /tmp/susfs4ksu/kernel_patches/KernelSU ]; then
+            for p in /tmp/susfs4ksu/kernel_patches/KernelSU/*.patch; do
+              [ -f "$p" ] || continue
+              patch -p1 < "$p" || echo "::warning::$p 已应用或冲突，跳过"
+            done
+          fi
+
+          scripts/config --file arch/arm64/configs/${{ inputs.defconfig }} \
+            -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
+            -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
+            -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+            -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT
+
+      - name: 配置内核
+        run: |
+          make ARCH=arm64 LLVM=1 LTO=thin ${{ inputs.defconfig }}
+
+      - name: 应用 LOCALVERSION
+        env:
+          BASE_LV: ${{ inputs.base_localversion }}
+          USER_LV: ${{ inputs.localversion }}
+        run: |
+          set -e
+          FINAL=""
+          if [ -n "$BASE_LV" ]; then
+            # 输入了 base：直接覆盖
+            FINAL="$BASE_LV"
+            echo "使用输入 base：$FINAL"
+          else
+            # 没输入 base：沿用 defconfig 里已写的 CONFIG_LOCALVERSION
+            EXISTING=$(grep '^CONFIG_LOCALVERSION=' .config | cut -d'"' -f2 || true)
+            FINAL="$EXISTING"
+            [ -n "$FINAL" ] && echo "沿用 defconfig 中的 base：$FINAL"
+          fi
+          if [ -n "$USER_LV" ]; then
+            FINAL="${FINAL}${USER_LV}"
+            echo "追加用户后缀后：$FINAL"
+          fi
+          if [ -n "$FINAL" ]; then
+            scripts/config --file .config --set-str LOCALVERSION "$FINAL"
+          fi
+          echo "最终 CONFIG_LOCALVERSION："
+          grep '^CONFIG_LOCALVERSION=' .config || echo "（未设置）"
+
+      - name: 编译内核
+        run: |
+          export ARCH=arm64
+          export LLVM=1
+          export LTO=thin
+          make -j$(nproc)
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-${{ github.run_number }}
+          path: |
+            arch/arm64/boot/Image
+            arch/arm64/boot/Image.gz
+            arch/arm64/boot/Image.gz-dtb
+            arch/arm64/boot/Image.lz4
+            arch/arm64/boot/dtb
+            arch/arm64/boot/dtb.img
+          if-no-files-found: warn
