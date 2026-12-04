@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       base_localversion:
-        description: '初始版本号（留空则用源码默认）'
+        description: '初始版本号（留空则用源码默认，如 -BakaKernel）'
         required: false
         default: ''
       localversion:
@@ -17,7 +17,7 @@ on:
         required: true
         default: true
       enable_susfs:
-        description: '启用 susfs4ksu (GKI 专属)'
+        description: '启用 SUSFS (GKI 专属)'
         type: boolean
         required: true
         default: true
@@ -29,7 +29,7 @@ jobs:
       - name: 校验输入
         run: |
           if [ "${{ inputs.enable_susfs }}" = "true" ] && [ "${{ inputs.enable_sukisu }}" != "true" ]; then
-            echo "::error::susfs4ksu 依赖 SukiSU-Ultra，请同时开启 enable_sukisu"
+            echo "::error::SUSFS 依赖 SukiSU-Ultra，请同时开启 enable_sukisu"
             exit 1
           fi
 
@@ -58,17 +58,17 @@ jobs:
         working-directory: ./common
         run: |
           set -e
-          # 官方推荐的 GKI 集成脚本
-          curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s main
+          # 使用官方推荐的 setup.sh 脚本，GKI 走 main 分支
+          curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s main
 
-          # 开启 SukiSU 及 Kprobes 依赖的配置
+          # 开启 SukiSU 及 Kprobes 依赖的基础配置
           scripts/config --file arch/arm64/configs/gki_defconfig \
             -e KSU \
             -e KPROBES -e KRETPROBES \
             -e EXT4_FS \
             -e HAVE_SYSCALL_TRACEPOINTS
 
-      - name: 集成 susfs4ksu (GKI 专属)
+      - name: 集成 SUSFS (GKI Inline Hook)
         if: ${{ inputs.enable_susfs }}
         working-directory: ./common
         run: |
@@ -81,25 +81,25 @@ jobs:
           [ -d /tmp/susfs4ksu/kernel_patches/fs ]      && cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
           [ -d /tmp/susfs4ksu/kernel_patches/include ] && cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
 
-          # 2. 打内核主补丁
+          # 2. 打内核主补丁 (包含 Inline Hook 机制)
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
           if [ -z "$MAIN_PATCH" ]; then echo "::error::未找到 SUSFS 主补丁"; exit 1; fi
           patch -p1 < "$MAIN_PATCH"
 
-          # 3. 给 SukiSU 打联动补丁（如果存在且尚未内置）
+          # 3. 给 SukiSU 打联动补丁 (路径为 setup.sh 生成的 drivers/kernelsu)
           KSU_SUSFS_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 2 -name "10_enable_susfs_for_ksu.patch" | head -1)
           if [ -n "$KSU_SUSFS_PATCH" ] && [ -d "drivers/kernelsu" ]; then
             cp "$KSU_SUSFS_PATCH" drivers/kernelsu/
             (cd drivers/kernelsu && patch -p1 < 10_enable_susfs_for_ksu.patch) || echo "::warning::联动补丁可能已内置，跳过"
           fi
 
-          # 4. 开启全套 SUSFS 配置
+          # 4. 开启全套 SUSFS 配置，并关闭废弃的 SUS_SU
           scripts/config --file arch/arm64/configs/gki_defconfig \
             -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
             -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
             -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
             -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
-            -e KSU_SUSFS_SUS_SU
+            -d KSU_SUSFS_SUS_SU
 
       - name: 使用官方 build.sh 编译
         run: |
@@ -107,7 +107,11 @@ jobs:
           USER_LV="${{ inputs.localversion }}"
           if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
             export LOCALVERSION="${BASE_LV}${USER_LV}"
+            echo "已指定 LOCALVERSION: $LOCALVERSION"
+          else
+            echo "未指定 LOCALVERSION，使用源码默认"
           fi
+          
           export LTO=thin
           export BUILD_CONFIG=common/build.config.gki.aarch64
           bash build/build.sh
