@@ -1,16 +1,12 @@
-name: 构建 5.10-EOL 内核
+name: 构建 5.10-EOL 内核 (ACK Environment)
 
 on:
   workflow_dispatch:
     inputs:
-      defconfig:
-        description: 'Defconfig'
-        required: true
-        default: 'gki_defconfig'
       base_localversion:
-        description: '初始版本号（留空则沿用 defconfig 里已写的 CONFIG_LOCALVERSION）'
+        description: '初始版本号（如 -BakaKernel-v1.0）'
         required: false
-        default: ''
+        default: '-BakaKernel'
       localversion:
         description: '追加后缀（拼在 base 后面）'
         required: false
@@ -36,8 +32,7 @@ on:
 
 jobs:
   build:
-    # 指定 24.04 LTS
-    runs-on: ubuntu-24.04 
+    runs-on: ubuntu-24.04
     steps:
       - name: 校验输入
         run: |
@@ -46,36 +41,36 @@ jobs:
             exit 1
           fi
 
-      - name: 拉取内核源码
-        uses: actions/checkout@v4
-        with:
-          ref: kernel-5.10-EOL
-          fetch-depth: 0
-
-      - name: 安装依赖 (用户自定义环境)
+      - name: 安装 AOSP 依赖环境
         run: |
           sudo apt-get update
-          # 完全采用你的依赖列表
-          sudo apt-get install -y binutils git ccache automake flex lzop bison gperf \
-            build-essential zip curl zlib1g-dev libxml2-utils bzip2 libbz2-dev libbz2-1.0 \
-            libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool \
-            make optipng maven libssl-dev pwgen libswitch-perl policycoreutils \
-            minicom libxml-sax-base-perl libxml-simple-perl bc libx11-dev \
+          sudo apt-get install -y git curl ccache automake flex lzop bison gperf \
+            build-essential zip zlib1g-dev libxml2-utils bzip2 libbz2-dev \
+            squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool make optipng \
+            libssl-dev pwgen libswitch-perl policycoreutils minicom bc libx11-dev \
             libgl1-mesa-dev xsltproc unzip device-tree-compiler python3 libelf-dev \
             binutils-aarch64-linux-gnu repo wget patch rsync
 
-      - name: 配置 AOSP Clang
+      - name: 初始化官方 ACK 环境 (跳过谷歌 common 源码)
         run: |
-          mkdir -p $GITHUB_WORKSPACE/toolchain
-          cd $GITHUB_WORKSPACE/toolchain
-          curl -LO https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz
-          mkdir -p clang-r416183b
-          tar -xzf clang-r416183b.tar.gz -C clang-r416183b
-          rm clang-r416183b.tar.gz
-          echo "$GITHUB_WORKSPACE/toolchain/clang-r416183b/bin" >> $GITHUB_PATH
+          # 初始化谷歌官方 ACK (Android 12, Kernel 5.10) 仓库
+          repo init -u https://android.googlesource.com/kernel/manifest -b common-android12-5.10
+          
+          # 关键：删掉 common 项目，不拉取谷歌的内核源码
+          sed -i '/project path="common"/d' .repo/manifests/default.xml
+          
+          # 只同步工具链和编译脚本
+          repo sync -c -j$(nproc) --no-tags --no-clone-bundle
 
+      - name: 替换为你的内核源码
+        run: |
+          rm -rf common
+          # 拉取你的仓库
+          git clone https://github.com/SandroneTeamDev/BakaBuildPlafrom.git common -b kernel-5.10-EOL --depth=1
+          
       - name: 集成 KernelSU
         if: ${{ inputs.enable_kernelsu }}
+        working-directory: ./common
         run: |
           set -e
           rm -rf KernelSU
@@ -93,10 +88,12 @@ jobs:
             fi
           fi
 
-          scripts/config --file arch/arm64/configs/${{ inputs.defconfig }} -e KSU
+          # 开启 gki_defconfig 里的 KSU
+          scripts/config --file arch/arm64/configs/gki_defconfig -e KSU
 
       - name: 集成 susfs4ksu
         if: ${{ inputs.enable_susfs }}
+        working-directory: ./common
         run: |
           set -e
           rm -rf /tmp/susfs4ksu
@@ -108,7 +105,7 @@ jobs:
 
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
           if [ -z "$MAIN_PATCH" ]; then
-            echo "::error::未找到 susfs 主补丁 50_add_susfs_*.patch"
+            echo "::error::未找到 susfs 主补丁"
             exit 1
           fi
           patch -p1 < "$MAIN_PATCH"
@@ -120,57 +117,21 @@ jobs:
             done
           fi
 
-          scripts/config --file arch/arm64/configs/${{ inputs.defconfig }} \
+          scripts/config --file arch/arm64/configs/gki_defconfig \
             -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
             -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
             -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
             -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT
 
-      - name: 配置内核
+      - name: 使用官方 build.sh 编译
         run: |
-          make ARCH=arm64 LLVM=1 LTO=thin ${{ inputs.defconfig }}
+          # 注入 LOCALVERSION
+          BASE_LV="${{ inputs.base_localversion }}"
+          USER_LV="${{ inputs.localversion }}"
+          export LOCALVERSION="${BASE_LV}${USER_LV}"
+          echo "最终 LOCALVERSION: $LOCALVERSION"
 
-      - name: 应用 LOCALVERSION
-        env:
-          BASE_LV: ${{ inputs.base_localversion }}
-          USER_LV: ${{ inputs.localversion }}
-        run: |
-          set -e
-          FINAL=""
-          if [ -n "$BASE_LV" ]; then
-            FINAL="$BASE_LV"
-            echo "使用输入 base：$FINAL"
-          else
-            EXISTING=$(grep '^CONFIG_LOCALVERSION=' .config | cut -d'"' -f2 || true)
-            FINAL="$EXISTING"
-            [ -n "$FINAL" ] && echo "沿用 defconfig 中的 base：$FINAL"
-          fi
-          if [ -n "$USER_LV" ]; then
-            FINAL="${FINAL}${USER_LV}"
-            echo "追加用户后缀后：$FINAL"
-          fi
-          if [ -n "$FINAL" ]; then
-            scripts/config --file .config --set-str LOCALVERSION "$FINAL"
-          fi
-          echo "最终 CONFIG_LOCALVERSION："
-          grep '^CONFIG_LOCALVERSION=' .config || echo "（未设置）"
-
-      - name: 编译内核
-        run: |
-          export ARCH=arm64
-          export LLVM=1
+          # 使用你本地的标准流程编译
           export LTO=thin
-          make -j$(nproc)
-
-      - name: 上传产物
-        uses: actions/upload-artifact@v4
-        with:
-          name: kernel-${{ github.run_number }}
-          path: |
-            arch/arm64/boot/Image
-            arch/arm64/boot/Image.gz
-            arch/arm64/boot/Image.gz-dtb
-            arch/arm64/boot/Image.lz4
-            arch/arm64/boot/dtb
-            arch/arm64/boot/dtb.img
-          if-no-files-found: warn
+          export BUILD_CONFIG=common/build.config.gki.aarch64
+         
