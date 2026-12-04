@@ -79,17 +79,15 @@ jobs:
         working-directory: ./common
         run: |
           set -e
-          # 必须与 build.sh 使用的输出目录完全一致
           export OUT_DIR=../out/android12-5.10/common
           mkdir -p "$OUT_DIR"
 
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT_DIR" gki_defconfig
+          # 注意：不带 LLVM=1，此步仅生成 .config，用系统 gcc 即可
+          make ARCH=arm64 O="$OUT_DIR" gki_defconfig
 
-          # 基础 KSU 依赖
           scripts/config --file "$OUT_DIR/.config" \
             -e KSU -e KPROBES -e KRETPROBES -e EXT4_FS -e HAVE_SYSCALL_TRACEPOINTS
 
-          # SUSFS 配置（官方要求启用 CONFIG_KSU_SUSFS=y）
           if [ "${{ inputs.enable_susfs }}" = "true" ]; then
             scripts/config --file "$OUT_DIR/.config" \
               -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
@@ -99,7 +97,7 @@ jobs:
               -d KSU_SUSFS_SUS_SU
           fi
 
-          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT_DIR" olddefconfig
+          make ARCH=arm64 O="$OUT_DIR" olddefconfig
 
           echo "==== 配置确认 ===="
           grep "CONFIG_KSU=" "$OUT_DIR/.config" || true
