@@ -1,14 +1,14 @@
-name: 构建 5.10-EOL 内核 (ACK Environment)
+name: Build Kernel (ACK Environment)
 
 on:
   workflow_dispatch:
     inputs:
       base_localversion:
-        description: '初始版本号（如 -BakaKernel-v1.0）'
+        description: '初始版本号（留空则用源码默认）'
         required: false
-        default: '-BakaKernel'
+        default: ''
       localversion:
-        description: '追加后缀（拼在 base 后面）'
+        description: '追加后缀（留空则不追加）'
         required: false
         default: ''
       enable_kernelsu:
@@ -51,21 +51,16 @@ jobs:
             libgl1-mesa-dev xsltproc unzip device-tree-compiler python3 libelf-dev \
             binutils-aarch64-linux-gnu repo wget patch rsync
 
-      - name: 初始化官方 ACK 环境 (跳过谷歌 common 源码)
+      - name: 初始化官方 ACK 环境
         run: |
-          # 初始化谷歌官方 ACK (Android 12, Kernel 5.10) 仓库
+          # 完整拉取官方环境，不再删除 common，保证 build 脚本完整
           repo init -u https://android.googlesource.com/kernel/manifest -b common-android12-5.10
-          
-          # 关键：删掉 common 项目，不拉取谷歌的内核源码
-          sed -i '/project path="common"/d' .repo/manifests/default.xml
-          
-          # 只同步工具链和编译脚本
-          repo sync -c -j$(nproc) --no-tags --no-clone-bundle
+          repo sync -c -j$(nproc) --no-tags --no-clone-bundle --force-sync
 
       - name: 替换为你的内核源码
         run: |
+          # 删除官方源码，替换为你的
           rm -rf common
-          # 拉取你的仓库
           git clone https://github.com/SandroneTeamDev/BakaBuildPlafrom.git common -b kernel-5.10-EOL --depth=1
           
       - name: 集成 KernelSU
@@ -88,7 +83,6 @@ jobs:
             fi
           fi
 
-          # 开启 gki_defconfig 里的 KSU
           scripts/config --file arch/arm64/configs/gki_defconfig -e KSU
 
       - name: 集成 susfs4ksu
@@ -125,13 +119,43 @@ jobs:
 
       - name: 使用官方 build.sh 编译
         run: |
-          # 注入 LOCALVERSION
+          set -x  # 开启调试模式，打印每一行执行的命令
+          
           BASE_LV="${{ inputs.base_localversion }}"
           USER_LV="${{ inputs.localversion }}"
-          export LOCALVERSION="${BASE_LV}${USER_LV}"
-          echo "最终 LOCALVERSION: $LOCALVERSION"
+          if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
+            export LOCALVERSION="${BASE_LV}${USER_LV}"
+            echo "已指定 LOCALVERSION: $LOCALVERSION"
+          else
+            echo "未指定 LOCALVERSION，使用源码默认"
+          fi
 
-          # 使用你本地的标准流程编译
           export LTO=thin
           export BUILD_CONFIG=common/build.config.gki.aarch64
-         
+          
+          # 🔍 强制检查脚本是否存在，防止 0s 假成功
+          echo "==== 检查 build 脚本状态 ===="
+          ls -l build/build.sh
+          
+          # 运行编译
+          bash build/build.sh
+
+      - name: 调试 - 列出所有构建产物
+        if: always() # 无论成功失败都列出
+        run: |
+          echo "===== 检查 out 目录 ====="
+          ls -lah out/ 2>/dev/null || echo "out 目录不存在"
+          echo ""
+          echo "===== 检查 dist 目录 ====="
+          ls -lah out/android12-5.10/dist/ 2>/dev/null || echo "dist 目录不存在"
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-Image-${{ github.run_number }}
+          path: |
+            out/android12-5.10/dist/Image
+            out/android12-5.10/dist/Image.gz
+            out/android12-5.10/dist/Image.lz4
+            out/android12-5.10/dist/*.dtb
+          if-no-files-found: error   # 如果找不到产物，直接标红报错！
