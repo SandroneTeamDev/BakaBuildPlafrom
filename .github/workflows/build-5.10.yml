@@ -1,1 +1,210 @@
-1
+name: 构建 5.10-EOL 内核 (BakaSU + SUSFS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_localversion:
+        description: '版本号（留空则用源码默认）'
+        required: false
+        default: ''
+      localversion:
+        description: '追加到本地版本后缀（留空则不追加）'
+        required: false
+        default: ''
+      enable_bakasu:
+        description: '启用 BakaSU'
+        type: boolean
+        required: true
+        default: true
+      enable_susfs:
+        description: '启用 SUSFS (GKI)'
+        type: boolean
+        required: true
+        default: true
+
+# 只读源码权限，最小化默认 token 权限
+permissions:
+  contents: read
+
+# 同一分支的重复触发自动取消旧任务，省额度
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  REPO_BRANCH: common-android12-5.10
+  KERNEL_SRC: common
+  OUT_ROOT: out/android12-5.10
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+
+jobs:
+  build:
+    name: Build GKI 5.10 (BakaSU + SUSFS)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        # 全局严格模式，避免逐步重复写 set -e
+        shell: bash -euo pipefail
+    env:
+      BUILD_CONFIG: common/build.config.gki.aarch64
+      LTO: thin
+
+    steps:
+      - name: 环境准备（依赖 / git 身份 / ccache 目录）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git curl ccache automake flex lzop bison gperf build-essential \
+            zip zlib1g-dev libxml2-utils bzip2 libbz2-dev squashfs-tools \
+            pngcrush schedtool dpkg-dev liblz4-tool make optipng libssl-dev \
+            pwgen libswitch-perl policycoreutils minicom bc libx11-dev \
+            libgl1-mesa-dev xsltproc unzip device-tree-compiler python3 \
+            libelf-dev binutils-aarch64-linux-gnu repo wget patch rsync
+          git config --global user.name  "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global --add safe.directory '*'
+          mkdir -p "$CCACHE_DIR"
+
+      - name: 恢复 ccache 缓存
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ runner.os }}-ccache-gki510-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-ccache-gki510-
+
+      - name: 初始化 ACK 环境（repo init / sync）
+        run: |
+          repo init -u https://android.googlesource.com/kernel/manifest \
+                    -b "$REPO_BRANCH"
+          repo sync -c -j"$(nproc)" --no-tags --no-clone-bundle --force-sync
+
+      - name: 替换内核源码（保留 build/ 与 prebuilts/ 脚手架）
+        run: |
+          rm -rf "$KERNEL_SRC"
+          git clone --depth=1 -b kernel-5.10-EOL \
+            https://github.com/SandroneTeamDev/BakaBuildPlafrom.git "$KERNEL_SRC"
+          test -f "$BUILD_CONFIG" || { echo "缺少 $BUILD_CONFIG"; exit 1; }
+
+      - name: 集成 BakaSU
+        if: ${{ inputs.enable_bakasu }}
+        working-directory: ${{ env.KERNEL_SRC }}
+        run: |
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+          echo "BakaSU setup.sh 执行完毕。"
+
+      - name: 集成 SUSFS（GKI 分支）
+        if: ${{ inputs.enable_susfs }}
+        working-directory: ${{ env.KERNEL_SRC }}
+        run: |
+          rm -rf /tmp/susfs4ksu
+          git clone --depth=1 -b gki-android12-5.10 \
+            https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
+
+          cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
+          cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
+
+          MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 \
+                      -name "50_add_susfs_*.patch" | head -1)
+          test -n "$MAIN_PATCH" || { echo "未找到 SUSFS 主补丁"; exit 1; }
+          echo "SUSFS 主补丁: $MAIN_PATCH"
+
+          # 先干跑校验，冲突时立刻失败并打印上下文
+          patch -p1 --dry-run < "$MAIN_PATCH"
+          patch -p1 < "$MAIN_PATCH"
+
+          echo "==== 补丁落地确认 ===="
+          ls fs/ | grep -i susfs || true
+          ls include/ | grep -i susfs || true
+
+      - name: 注入 KSU / SUSFS / LOCALVERSION 配置
+        env:
+          BASE_LV: ${{ inputs.base_localversion }}
+          USER_LV: ${{ inputs.localversion }}
+        run: |
+          DEFCONFIG="$KERNEL_SRC/arch/arm64/configs/gki_defconfig"
+          test -f "$DEFCONFIG" || { echo "缺少 defconfig: $DEFCONFIG"; exit 1; }
+
+          {
+            echo ""
+            echo "# ---- CI injected: KSU ----"
+            echo "CONFIG_KSU=y"
+            echo "CONFIG_KPROBES=y"
+            echo "CONFIG_KRETPROBES=y"
+            echo "CONFIG_EXT4_FS=y"
+          } >> "$DEFCONFIG"
+
+          if [ "${{ inputs.enable_susfs }}" = "true" ]; then
+            {
+              echo ""
+              echo "# ---- CI injected: SUSFS ----"
+              echo "CONFIG_KSU_SUSFS=y"
+              echo "CONFIG_KSU_SUSFS_SUS_PATH=y"
+              echo "CONFIG_KSU_SUSFS_SUS_MOUNT=y"
+              echo "CONFIG_KSU_SUSFS_SUS_KSTAT=y"
+              echo "CONFIG_KSU_SUSFS_SPOOF_UNAME=y"
+              echo "CONFIG_KSU_SUSFS_ENABLE_LOG=y"
+              echo "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y"
+              echo "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y"
+              echo "CONFIG_KSU_SUSFS_OPEN_REDIRECT=y"
+              echo "# CONFIG_KSU_SUSFS_SUS_SU is not set"
+            } >> "$DEFCONFIG"
+          fi
+
+          # 版本后缀写进 defconfig，比 export LOCALVERSION 更可靠
+          LOCALVERSION_VALUE="${BASE_LV}${USER_LV}"
+          if [ -n "$LOCALVERSION_VALUE" ]; then
+            {
+              echo ""
+              echo "# ---- CI injected: local version ----"
+              echo "CONFIG_LOCALVERSION=\"$LOCALVERSION_VALUE\""
+            } >> "$DEFCONFIG"
+          fi
+
+          echo "==== defconfig 尾部 ===="
+          tail -n 25 "$DEFCONFIG"
+
+      - name: 编译内核
+        run: bash build/build.sh
+
+      - name: 校验产物并生成构建信息
+        run: |
+          DIST="$OUT_ROOT/dist"
+          COMMON_OUT="$OUT_ROOT/common"
+          ls -lh "$DIST" || true
+          test -f "$DIST/Image" || { echo "未生成 Image，编译可能失败"; exit 1; }
+
+          {
+            echo "kernel_version=$(cat "$COMMON_OUT/.kernelrelease" 2>/dev/null || uname -r)"
+            echo "commit=$(git -C "$KERNEL_SRC" rev-parse --short HEAD)"
+            echo "bakasu=${{ inputs.enable_bakasu }}"
+            echo "susfs=${{ inputs.enable_susfs }}"
+            echo "localversion=${{ inputs.base_localversion }}${{ inputs.localversion }}"
+          } > "$DIST/build-info.txt"
+
+          grep -E "^CONFIG_KSU(=|_SUSFS=)" "$COMMON_OUT/.config" || true
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-Image-${{ github.run_number }}-${{ github.sha }}
+          path: |
+            ${{ env.OUT_ROOT }}/dist/Image
+            ${{ env.OUT_ROOT }}/dist/Image.lz4
+            ${{ env.OUT_ROOT }}/dist/build-info.txt
+            ${{ env.OUT_ROOT }}/common/.config
+          if-no-files-found: error
+          compression-level: 6
+
+      - name: 失败时上传诊断信息
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-diagnostics-${{ github.run_number }}
+          path: |
+            ${{ env.OUT_ROOT }}/common/.config
+            ${{ env.OUT_ROOT }}/common/build.log
+            ${{ env.KERNEL_SRC }}/arch/arm64/configs/gki_defconfig
+          if-no-files-found: ignore
+
