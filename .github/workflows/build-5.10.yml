@@ -22,11 +22,9 @@ on:
         required: true
         default: true
 
-# 只读源码权限，最小化默认 token 权限
 permissions:
   contents: read
 
-# 同一分支的重复触发自动取消旧任务，省额度
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -44,8 +42,7 @@ jobs:
     timeout-minutes: 240
     defaults:
       run:
-        # 全局严格模式，避免逐步重复写 set -e
-        shell: bash -euo pipefail
+        shell: bash          # 只用内置名，严格模式在各 step 内声明
     env:
       BUILD_CONFIG: common/build.config.gki.aarch64
       LTO: thin
@@ -53,6 +50,7 @@ jobs:
     steps:
       - name: 环境准备（依赖 / git 身份 / ccache 目录）
         run: |
+          set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             git curl ccache automake flex lzop bison gperf build-essential \
@@ -76,12 +74,14 @@ jobs:
 
       - name: 初始化 ACK 环境（repo init / sync）
         run: |
+          set -euo pipefail
           repo init -u https://android.googlesource.com/kernel/manifest \
                     -b "$REPO_BRANCH"
           repo sync -c -j"$(nproc)" --no-tags --no-clone-bundle --force-sync
 
       - name: 替换内核源码（保留 build/ 与 prebuilts/ 脚手架）
         run: |
+          set -euo pipefail
           rm -rf "$KERNEL_SRC"
           git clone --depth=1 -b kernel-5.10-EOL \
             https://github.com/SandroneTeamDev/BakaBuildPlafrom.git "$KERNEL_SRC"
@@ -91,6 +91,7 @@ jobs:
         if: ${{ inputs.enable_bakasu }}
         working-directory: ${{ env.KERNEL_SRC }}
         run: |
+          set -euo pipefail
           curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
           echo "BakaSU setup.sh 执行完毕。"
 
@@ -98,6 +99,7 @@ jobs:
         if: ${{ inputs.enable_susfs }}
         working-directory: ${{ env.KERNEL_SRC }}
         run: |
+          set -euo pipefail
           rm -rf /tmp/susfs4ksu
           git clone --depth=1 -b gki-android12-5.10 \
             https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
@@ -110,7 +112,6 @@ jobs:
           test -n "$MAIN_PATCH" || { echo "未找到 SUSFS 主补丁"; exit 1; }
           echo "SUSFS 主补丁: $MAIN_PATCH"
 
-          # 先干跑校验，冲突时立刻失败并打印上下文
           patch -p1 --dry-run < "$MAIN_PATCH"
           patch -p1 < "$MAIN_PATCH"
 
@@ -123,6 +124,7 @@ jobs:
           BASE_LV: ${{ inputs.base_localversion }}
           USER_LV: ${{ inputs.localversion }}
         run: |
+          set -euo pipefail
           DEFCONFIG="$KERNEL_SRC/arch/arm64/configs/gki_defconfig"
           test -f "$DEFCONFIG" || { echo "缺少 defconfig: $DEFCONFIG"; exit 1; }
 
@@ -152,7 +154,6 @@ jobs:
             } >> "$DEFCONFIG"
           fi
 
-          # 版本后缀写进 defconfig，比 export LOCALVERSION 更可靠
           LOCALVERSION_VALUE="${BASE_LV}${USER_LV}"
           if [ -n "$LOCALVERSION_VALUE" ]; then
             {
@@ -165,18 +166,21 @@ jobs:
           echo "==== defconfig 尾部 ===="
           tail -n 25 "$DEFCONFIG"
 
-      - name: 编译内核
-        run: bash build/build.sh
+      - name: 编译内核（GKI build.sh）
+        run: |
+          set -euo pipefail
+          bash build/build.sh
 
       - name: 校验产物并生成构建信息
         run: |
+          set -euo pipefail
           DIST="$OUT_ROOT/dist"
           COMMON_OUT="$OUT_ROOT/common"
           ls -lh "$DIST" || true
           test -f "$DIST/Image" || { echo "未生成 Image，编译可能失败"; exit 1; }
 
           {
-            echo "kernel_version=$(cat "$COMMON_OUT/.kernelrelease" 2>/dev/null || uname -r)"
+            echo "kernel_version=$(cat "$COMMON_OUT/.kernelrelease" 2>/dev/null || echo unknown)"
             echo "commit=$(git -C "$KERNEL_SRC" rev-parse --short HEAD)"
             echo "bakasu=${{ inputs.enable_bakasu }}"
             echo "susfs=${{ inputs.enable_susfs }}"
@@ -185,7 +189,7 @@ jobs:
 
           grep -E "^CONFIG_KSU(=|_SUSFS=)" "$COMMON_OUT/.config" || true
 
-      - name: 上传产物
+      - name: 上传内核产物
         uses: actions/upload-artifact@v4
         with:
           name: kernel-Image-${{ github.run_number }}-${{ github.sha }}
@@ -207,4 +211,3 @@ jobs:
             ${{ env.OUT_ROOT }}/common/build.log
             ${{ env.KERNEL_SRC }}/arch/arm64/configs/gki_defconfig
           if-no-files-found: ignore
-
