@@ -12,7 +12,7 @@ on:
         required: false
         default: ''
       enable_sukisu:
-        description: '启用 SukiSU-Ultra'
+        description: '启用 SukiSU-Nova'
         type: boolean
         required: true
         default: true
