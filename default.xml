@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <!-- 指定 GitHub 组织 -->
-  <remote name="SandroneDevTeam" fetch="git@github.com:SandroneTeamDev" />
+  <remote name="origin" fetch="git@github.com:SandroneTeamDev" />
   
   <!-- 默认属性：sync-j=24 表示默认24个并发下载，sync-c=true 只拉取指定分支，节省带宽 -->
   <default revision="main" remote="origin" sync-j="24" sync-c="true" />
