@@ -7,6 +7,10 @@ on:
         description: '版本号（留空则用源码默认）'
         required: false
         default: ''
+      localversion:
+        description: '追加到本地版本后缀（留空则不追加）'
+        required: false
+        default: ''
       enable_bakasu:
         description: '启用 BakaSU'
         type: boolean
@@ -47,7 +51,6 @@ jobs:
         working-directory: ./common
         run: |
           set -e
-          # 按照官方文档，使用 setup.sh 一键集成
           curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
           echo "BakaSU setup.sh 执行完毕。"
 
@@ -67,37 +70,46 @@ jobs:
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
           echo "正在应用 SUSFS 主补丁: $MAIN_PATCH"
           patch -p1 < "$MAIN_PATCH"
-          
-          # 官方文档指出 BakaSU 的 SUSFS 代码跟随仓库更新，因此无需额外给 KSU 打联动补丁
 
-      - name: 强制注入内核配置 (防止被 build.sh 覆盖)
+          echo "==== 确认补丁已拷贝 ===="
+          ls fs/ | grep -i susfs || true
+          ls include/ | grep -i susfs || true
+
+      - name: 强制注入内核配置 (对齐 build.sh 输出目录)
         working-directory: ./common
         run: |
           set -e
-          make ARCH=arm64 gki_defconfig
-          
+          # 必须与 build.sh 使用的输出目录完全一致
+          export OUT_DIR=../out/android12-5.10/common
+          mkdir -p "$OUT_DIR"
+
+          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT_DIR" gki_defconfig
+
           # 基础 KSU 依赖
-          scripts/config --file .config \
+          scripts/config --file "$OUT_DIR/.config" \
             -e KSU -e KPROBES -e KRETPROBES -e EXT4_FS -e HAVE_SYSCALL_TRACEPOINTS
-            
+
           # SUSFS 配置（官方要求启用 CONFIG_KSU_SUSFS=y）
           if [ "${{ inputs.enable_susfs }}" = "true" ]; then
-            scripts/config --file .config \
+            scripts/config --file "$OUT_DIR/.config" \
               -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
               -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
               -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
               -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
               -d KSU_SUSFS_SUS_SU
           fi
-          
-          make ARCH=arm64 olddefconfig
-          
+
+          make ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$OUT_DIR" olddefconfig
+
           echo "==== 配置确认 ===="
-          grep "CONFIG_KSU=" .config || true
-          grep "CONFIG_KSU_SUSFS=" .config || true
+          grep "CONFIG_KSU=" "$OUT_DIR/.config" || true
+          grep "CONFIG_KSU_SUSFS=" "$OUT_DIR/.config" || true
 
       - name: 编译Kernel
         run: |
+          # 清理上次失败残留，避免半成品干扰
+          rm -rf out/android12-5.10/common
+
           BASE_LV="${{ inputs.base_localversion }}"
           USER_LV="${{ inputs.localversion }}"
           if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
