@@ -36,7 +36,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # 指定 24.04 LTS
+    runs-on: ubuntu-24.04 
     steps:
       - name: 校验输入
         run: |
@@ -51,12 +52,17 @@ jobs:
           ref: kernel-5.10-EOL
           fetch-depth: 0
 
-      - name: 安装依赖
+      - name: 安装依赖 (用户自定义环境)
         run: |
           sudo apt-get update
-          sudo apt-get install -y git curl bc bison flex libssl-dev libelf-dev \
-            build-essential zlib1g-dev libncurses5-dev liblz4-tool lzop \
-            python3 python-is-python3 patch rsync
+          # 完全采用你的依赖列表
+          sudo apt-get install -y binutils git ccache automake flex lzop bison gperf \
+            build-essential zip curl zlib1g-dev libxml2-utils bzip2 libbz2-dev libbz2-1.0 \
+            libghc-bzlib-dev squashfs-tools pngcrush schedtool dpkg-dev liblz4-tool \
+            make optipng maven libssl-dev pwgen libswitch-perl policycoreutils \
+            minicom libxml-sax-base-perl libxml-simple-perl bc libx11-dev \
+            libgl1-mesa-dev xsltproc unzip device-tree-compiler python3 libelf-dev \
+            binutils-aarch64-linux-gnu repo wget patch rsync
 
       - name: 配置 AOSP Clang
         run: |
@@ -131,11 +137,9 @@ jobs:
           set -e
           FINAL=""
           if [ -n "$BASE_LV" ]; then
-            # 输入了 base：直接覆盖
             FINAL="$BASE_LV"
             echo "使用输入 base：$FINAL"
           else
-            # 没输入 base：沿用 defconfig 里已写的 CONFIG_LOCALVERSION
             EXISTING=$(grep '^CONFIG_LOCALVERSION=' .config | cut -d'"' -f2 || true)
             FINAL="$EXISTING"
             [ -n "$FINAL" ] && echo "沿用 defconfig 中的 base：$FINAL"
