@@ -69,7 +69,8 @@ jobs:
           mkdir -p $GITHUB_WORKSPACE/toolchain
           cd $GITHUB_WORKSPACE/toolchain
           curl -LO https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/android12-release/clang-r416183b.tar.gz
-          tar -xzf clang-r416183b.tar.gz
+          mkdir -p clang-r416183b
+          tar -xzf clang-r416183b.tar.gz -C clang-r416183b
           rm clang-r416183b.tar.gz
           echo "$GITHUB_WORKSPACE/toolchain/clang-r416183b/bin" >> $GITHUB_PATH
 
