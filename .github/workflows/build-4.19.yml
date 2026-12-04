@@ -1,4 +1,4 @@
-name: 构建 4.19-OPlusLTS 内核
+name: 构建 4.19-OPlusLTS 
 
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: 安装环境依赖
+      - name: 配置环境依赖
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -32,8 +32,8 @@ jobs:
             git curl ccache p7zip-full dwarves flex bison gperf build-essential \
             libssl-dev libelf-dev bc xz-utils lz4 zstd device-tree-compiler \
             python3 unzip wget patch rsync schedtool
-          pahole --version          # 脚本 do_get 检查 pahole
-          7za i | head -n 3          # 脚本 do_get 检查 7za
+          pahole --version
+          7za i | head -n 3
 
       - name: 克隆源码
         run: |
@@ -42,7 +42,19 @@ jobs:
             https://github.com/SandroneTeamDev/BakaBuildPlafrom.git .
           git log --oneline -3
 
-      - name: 缓存工具链(可选,二次跑省下载时间)
+      - name: 处理 BakaSU
+        run: |
+          set -euo pipefail
+          # drivers/kernelsu 是指向 ../KernelSU/kernel 的符号链接，
+          # 而根级 KernelSU 是无 .gitmodules 的 submodule，clone 后为空，
+          # 导致 Kconfig 的 source "drivers/kernelsu/Kconfig" 找不到文件。
+          rm -rf KernelSU
+          git clone --depth=1 https://github.com/Baka-SU/BakaSU.git KernelSU
+          test -f KernelSU/kernel/Kconfig || { echo "KernelSU/kernel/Kconfig 缺失"; exit 1; }
+          test -f drivers/kernelsu/Kconfig || { echo "drivers/kernelsu/Kconfig 仍打不开"; exit 1; }
+          echo "KSU 源码就位：" && ls KernelSU/kernel | head
+
+      - name: 缓存工具链
         uses: actions/cache@v4
         with:
           path: ${{ env.TOOLCHAIN_DIR }}
@@ -50,14 +62,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-zyc-clang-
 
-      - name: 执行 build_kernel_cn.sh --all
+      - name: 编译Kernel
         run: |
           set -euo pipefail
           chmod +x build/build_kernel_cn.sh build/make_boot.sh 2>/dev/null || true
           TOOLCHAIN_DIR="$TOOLCHAIN_DIR" OUT_DIR="$OUT_DIR" \
             ./build/build_kernel_cn.sh --all
 
-      - name: 收集并上传产物
+      - name: 准备收集并上传
         run: |
           set -euo pipefail
           mkdir -p artifact
@@ -66,10 +78,9 @@ jobs:
           cp -v "$OUT_DIR/.config" artifact/kconfig.txt 2>/dev/null || true
           test -f artifact/Image || { echo "未生成 Image,编译失败"; exit 1; }
 
-      - name: 上传
+      - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
           name: kernel-4.19-OPlusLTS-${{ github.run_number }}
           path: artifact/
           if-no-files-found: error
-
