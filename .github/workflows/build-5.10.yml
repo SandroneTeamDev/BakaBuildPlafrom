@@ -72,14 +72,14 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-ccache-gki510-
 
-      - name: 初始化 ACK 环境（repo init / sync）
+      - name: 初始化 ACK 编译环境
         run: |
           set -euo pipefail
           repo init -u https://android.googlesource.com/kernel/manifest \
                     -b "$REPO_BRANCH"
           repo sync -c -j"$(nproc)" --no-tags --no-clone-bundle --force-sync
 
-      - name: 替换内核源码（保留 build/ 与 prebuilts/ 脚手架）
+      - name: 替换内核源码
         run: |
           set -euo pipefail
           rm -rf "$KERNEL_SRC"
@@ -119,7 +119,7 @@ jobs:
           ls fs/ | grep -i susfs || true
           ls include/ | grep -i susfs || true
 
-      - name: 注入 KSU / SUSFS / LOCALVERSION 配置
+      - name: 注入 Kernel 配置
         env:
           BASE_LV: ${{ inputs.base_localversion }}
           USER_LV: ${{ inputs.localversion }}
@@ -166,7 +166,7 @@ jobs:
           echo "==== defconfig 尾部 ===="
           tail -n 25 "$DEFCONFIG"
 
-      - name: 编译内核（GKI build.sh）
+      - name: 编译内核
         run: |
           set -euo pipefail
           bash build/build.sh
