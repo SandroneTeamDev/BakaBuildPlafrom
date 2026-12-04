@@ -1,4 +1,4 @@
-name: 构建Kernel-5.10-EOL
+name: 构建 Kernel-5.10-EOL
 
 on:
   workflow_dispatch:
