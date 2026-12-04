@@ -1,4 +1,4 @@
-name: Build Kernel (ACK Environment)
+name: 构建 5.10-EOL 内核
 
 on:
   workflow_dispatch:
@@ -11,21 +11,13 @@ on:
         description: '追加后缀（留空则不追加）'
         required: false
         default: ''
-      enable_kernelsu:
-        description: '启用 KernelSU (BakaSU)'
+      enable_sukisu:
+        description: '启用 SukiSU-Ultra'
         type: boolean
         required: true
         default: true
-      kernelsu_repo:
-        description: 'KernelSU 仓库地址'
-        required: false
-        default: 'https://github.com/Baka-SU/BakaSU'
-      kernelsu_branch:
-        description: 'KernelSU 分支/Tag'
-        required: false
-        default: 'main'
       enable_susfs:
-        description: '启用 susfs4ksu（依赖 KernelSU）'
+        description: '启用 susfs4ksu (GKI 专属)'
         type: boolean
         required: true
         default: true
@@ -36,8 +28,8 @@ jobs:
     steps:
       - name: 校验输入
         run: |
-          if [ "${{ inputs.enable_susfs }}" = "true" ] && [ "${{ inputs.enable_kernelsu }}" != "true" ]; then
-            echo "::error::susfs4ksu 依赖 KernelSU，请同时开启 enable_kernelsu"
+          if [ "${{ inputs.enable_susfs }}" = "true" ] && [ "${{ inputs.enable_sukisu }}" != "true" ]; then
+            echo "::error::susfs4ksu 依赖 SukiSU-Ultra，请同时开启 enable_sukisu"
             exit 1
           fi
 
@@ -53,39 +45,30 @@ jobs:
 
       - name: 初始化官方 ACK 环境
         run: |
-          # 完整拉取官方环境，不再删除 common，保证 build 脚本完整
           repo init -u https://android.googlesource.com/kernel/manifest -b common-android12-5.10
           repo sync -c -j$(nproc) --no-tags --no-clone-bundle --force-sync
 
       - name: 替换为你的内核源码
         run: |
-          # 删除官方源码，替换为你的
           rm -rf common
           git clone https://github.com/SandroneTeamDev/BakaBuildPlafrom.git common -b kernel-5.10-EOL --depth=1
-          
-      - name: 集成 KernelSU
-        if: ${{ inputs.enable_kernelsu }}
+
+      - name: 集成 SukiSU-Ultra (GKI Kprobes Hook)
+        if: ${{ inputs.enable_sukisu }}
         working-directory: ./common
         run: |
           set -e
-          rm -rf KernelSU
-          git clone --depth=1 -b "${{ inputs.kernelsu_branch }}" \
-            "${{ inputs.kernelsu_repo }}" KernelSU || \
-            git clone --depth=1 "${{ inputs.kernelsu_repo }}" KernelSU
+          # 官方推荐的 GKI 集成脚本
+          curl -LSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s main
 
-          if ! grep -q 'obj-$(CONFIG_KSU)' Makefile; then
-            echo 'obj-$(CONFIG_KSU) += KernelSU/kernel/' >> Makefile
-          fi
+          # 开启 SukiSU 及 Kprobes 依赖的配置
+          scripts/config --file arch/arm64/configs/gki_defconfig \
+            -e KSU \
+            -e KPROBES -e KRETPROBES \
+            -e EXT4_FS \
+            -e HAVE_SYSCALL_TRACEPOINTS
 
-          if ! grep -q 'KernelSU/Kconfig' Kconfig; then
-            if   [ -f KernelSU/Kconfig ];        then echo 'source "KernelSU/Kconfig"'        >> Kconfig
-            elif [ -f KernelSU/kernel/Kconfig ]; then echo 'source "KernelSU/kernel/Kconfig"' >> Kconfig
-            fi
-          fi
-
-          scripts/config --file arch/arm64/configs/gki_defconfig -e KSU
-
-      - name: 集成 susfs4ksu
+      - name: 集成 susfs4ksu (GKI 专属)
         if: ${{ inputs.enable_susfs }}
         working-directory: ./common
         run: |
@@ -94,60 +77,40 @@ jobs:
           git clone --depth=1 -b gki-android12-5.10 \
             https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
 
+          # 1. 拷贝 SUSFS 核心源码
           [ -d /tmp/susfs4ksu/kernel_patches/fs ]      && cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
           [ -d /tmp/susfs4ksu/kernel_patches/include ] && cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
 
+          # 2. 打内核主补丁
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
-          if [ -z "$MAIN_PATCH" ]; then
-            echo "::error::未找到 susfs 主补丁"
-            exit 1
-          fi
+          if [ -z "$MAIN_PATCH" ]; then echo "::error::未找到 SUSFS 主补丁"; exit 1; fi
           patch -p1 < "$MAIN_PATCH"
 
-          if [ -d /tmp/susfs4ksu/kernel_patches/KernelSU ]; then
-            for p in /tmp/susfs4ksu/kernel_patches/KernelSU/*.patch; do
-              [ -f "$p" ] || continue
-              patch -p1 < "$p" || echo "::warning::$p 已应用或冲突，跳过"
-            done
+          # 3. 给 SukiSU 打联动补丁（如果存在且尚未内置）
+          KSU_SUSFS_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 2 -name "10_enable_susfs_for_ksu.patch" | head -1)
+          if [ -n "$KSU_SUSFS_PATCH" ] && [ -d "drivers/kernelsu" ]; then
+            cp "$KSU_SUSFS_PATCH" drivers/kernelsu/
+            (cd drivers/kernelsu && patch -p1 < 10_enable_susfs_for_ksu.patch) || echo "::warning::联动补丁可能已内置，跳过"
           fi
 
+          # 4. 开启全套 SUSFS 配置
           scripts/config --file arch/arm64/configs/gki_defconfig \
             -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
             -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
             -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
-            -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT
+            -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
+            -e KSU_SUSFS_SUS_SU
 
       - name: 使用官方 build.sh 编译
         run: |
-          set -x  # 开启调试模式，打印每一行执行的命令
-          
           BASE_LV="${{ inputs.base_localversion }}"
           USER_LV="${{ inputs.localversion }}"
           if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
             export LOCALVERSION="${BASE_LV}${USER_LV}"
-            echo "已指定 LOCALVERSION: $LOCALVERSION"
-          else
-            echo "未指定 LOCALVERSION，使用源码默认"
           fi
-
           export LTO=thin
           export BUILD_CONFIG=common/build.config.gki.aarch64
-          
-          # 🔍 强制检查脚本是否存在，防止 0s 假成功
-          echo "==== 检查 build 脚本状态 ===="
-          ls -l build/build.sh
-          
-          # 运行编译
           bash build/build.sh
-
-      - name: 调试 - 列出所有构建产物
-        if: always() # 无论成功失败都列出
-        run: |
-          echo "===== 检查 out 目录 ====="
-          ls -lah out/ 2>/dev/null || echo "out 目录不存在"
-          echo ""
-          echo "===== 检查 dist 目录 ====="
-          ls -lah out/android12-5.10/dist/ 2>/dev/null || echo "dist 目录不存在"
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
@@ -155,7 +118,6 @@ jobs:
           name: kernel-Image-${{ github.run_number }}
           path: |
             out/android12-5.10/dist/Image
-            out/android12-5.10/dist/Image.gz
             out/android12-5.10/dist/Image.lz4
             out/android12-5.10/dist/*.dtb
-          if-no-files-found: error   # 如果找不到产物，直接标红报错！
+          if-no-files-found: error
