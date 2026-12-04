@@ -1,23 +1,19 @@
-name: 构建 5.10-EOL 内核
+name: 构建 5.10-EOL 内核 (BakaSU + SUSFS)
 
 on:
   workflow_dispatch:
     inputs:
       base_localversion:
-        description: '初始版本号（留空则用源码默认，如 -BakaKernel）'
+        description: '版本号（留空则用源码默认）'
         required: false
         default: ''
-      localversion:
-        description: '追加后缀（留空则不追加）'
-        required: false
-        default: ''
-      enable_sukisu:
-        description: '启用 SukiSU-Nova'
+      enable_bakasu:
+        description: '启用 BakaSU'
         type: boolean
         required: true
         default: true
       enable_susfs:
-        description: '启用 SUSFS (GKI 专属)'
+        description: '启用 SUSFS (GKI)'
         type: boolean
         required: true
         default: true
@@ -26,14 +22,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - name: 校验输入
-        run: |
-          if [ "${{ inputs.enable_susfs }}" = "true" ] && [ "${{ inputs.enable_sukisu }}" != "true" ]; then
-            echo "::error::SUSFS 依赖 SukiSU-Ultra，请同时开启 enable_sukisu"
-            exit 1
-          fi
-
-      - name: 安装 AOSP 依赖环境
+      - name: 设置依赖环境
         run: |
           sudo apt-get update
           sudo apt-get install -y git curl ccache automake flex lzop bison gperf \
@@ -43,77 +32,80 @@ jobs:
             libgl1-mesa-dev xsltproc unzip device-tree-compiler python3 libelf-dev \
             binutils-aarch64-linux-gnu repo wget patch rsync
 
-      - name: 初始化官方 ACK 环境
+      - name: 初始化 ACK 环境
         run: |
           repo init -u https://android.googlesource.com/kernel/manifest -b common-android12-5.10
           repo sync -c -j$(nproc) --no-tags --no-clone-bundle --force-sync
 
-      - name: 替换为你的内核源码
+      - name: 替换内核源码
         run: |
           rm -rf common
           git clone https://github.com/SandroneTeamDev/BakaBuildPlafrom.git common -b kernel-5.10-EOL --depth=1
 
-      - name: 集成 SukiSU-Ultra (GKI Kprobes Hook)
-        if: ${{ inputs.enable_sukisu }}
+      - name: 集成 BakaSU
+        if: ${{ inputs.enable_bakasu }}
         working-directory: ./common
         run: |
           set -e
-          # 使用官方推荐的 setup.sh 脚本，GKI 走 main 分支
-          curl -LSs "https://raw.githubusercontent.com/SukiSU-Ultra/SukiSU-Ultra/main/kernel/setup.sh" | bash -s main
+          # 按照官方文档，使用 setup.sh 一键集成
+          curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash
+          echo "BakaSU setup.sh 执行完毕。"
 
-          # 开启 SukiSU 及 Kprobes 依赖的基础配置
-          scripts/config --file arch/arm64/configs/gki_defconfig \
-            -e KSU \
-            -e KPROBES -e KRETPROBES \
-            -e EXT4_FS \
-            -e HAVE_SYSCALL_TRACEPOINTS
-
-      - name: 集成 SUSFS (GKI Inline Hook)
+      - name: 集成 SUSFS
         if: ${{ inputs.enable_susfs }}
         working-directory: ./common
         run: |
           set -e
           rm -rf /tmp/susfs4ksu
-          git clone --depth=1 -b gki-android12-5.10 \
-            https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
+          git clone --depth=1 -b gki-android12-5.10 https://gitlab.com/simonpunk/susfs4ksu.git /tmp/susfs4ksu
 
           # 1. 拷贝 SUSFS 核心源码
-          [ -d /tmp/susfs4ksu/kernel_patches/fs ]      && cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
-          [ -d /tmp/susfs4ksu/kernel_patches/include ] && cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
+          cp -rv /tmp/susfs4ksu/kernel_patches/fs/* fs/
+          cp -rv /tmp/susfs4ksu/kernel_patches/include/* include/
 
-          # 2. 打内核主补丁 (包含 Inline Hook 机制)
+          # 2. 打 SUSFS 内核主补丁
           MAIN_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 1 -name "50_add_susfs_*.patch" | head -1)
-          if [ -z "$MAIN_PATCH" ]; then echo "::error::未找到 SUSFS 主补丁"; exit 1; fi
+          echo "正在应用 SUSFS 主补丁: $MAIN_PATCH"
           patch -p1 < "$MAIN_PATCH"
+          
+          # 官方文档指出 BakaSU 的 SUSFS 代码跟随仓库更新，因此无需额外给 KSU 打联动补丁
 
-          # 3. 给 SukiSU 打联动补丁 (路径为 setup.sh 生成的 drivers/kernelsu)
-          KSU_SUSFS_PATCH=$(find /tmp/susfs4ksu/kernel_patches -maxdepth 2 -name "10_enable_susfs_for_ksu.patch" | head -1)
-          if [ -n "$KSU_SUSFS_PATCH" ] && [ -d "drivers/kernelsu" ]; then
-            cp "$KSU_SUSFS_PATCH" drivers/kernelsu/
-            (cd drivers/kernelsu && patch -p1 < 10_enable_susfs_for_ksu.patch) || echo "::warning::联动补丁可能已内置，跳过"
+      - name: 强制注入内核配置 (防止被 build.sh 覆盖)
+        working-directory: ./common
+        run: |
+          set -e
+          make ARCH=arm64 gki_defconfig
+          
+          # 基础 KSU 依赖
+          scripts/config --file .config \
+            -e KSU -e KPROBES -e KRETPROBES -e EXT4_FS -e HAVE_SYSCALL_TRACEPOINTS
+            
+          # SUSFS 配置（官方要求启用 CONFIG_KSU_SUSFS=y）
+          if [ "${{ inputs.enable_susfs }}" = "true" ]; then
+            scripts/config --file .config \
+              -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
+              -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
+              -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+              -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
+              -d KSU_SUSFS_SUS_SU
           fi
+          
+          make ARCH=arm64 olddefconfig
+          
+          echo "==== 配置确认 ===="
+          grep "CONFIG_KSU=" .config || true
+          grep "CONFIG_KSU_SUSFS=" .config || true
 
-          # 4. 开启全套 SUSFS 配置，并关闭废弃的 SUS_SU
-          scripts/config --file arch/arm64/configs/gki_defconfig \
-            -e KSU_SUSFS -e KSU_SUSFS_SUS_PATH -e KSU_SUSFS_SUS_MOUNT \
-            -e KSU_SUSFS_SUS_KSTAT -e KSU_SUSFS_SPOOF_UNAME \
-            -e KSU_SUSFS_ENABLE_LOG -e KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
-            -e KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG -e KSU_SUSFS_OPEN_REDIRECT \
-            -d KSU_SUSFS_SUS_SU
-
-      - name: 使用官方 build.sh 编译
+      - name: 编译Kernel
         run: |
           BASE_LV="${{ inputs.base_localversion }}"
           USER_LV="${{ inputs.localversion }}"
           if [ -n "$BASE_LV" ] || [ -n "$USER_LV" ]; then
             export LOCALVERSION="${BASE_LV}${USER_LV}"
-            echo "已指定 LOCALVERSION: $LOCALVERSION"
-          else
-            echo "未指定 LOCALVERSION，使用源码默认"
           fi
-          
           export LTO=thin
           export BUILD_CONFIG=common/build.config.gki.aarch64
+          export SKIP_DEFCONFIG=1
           bash build/build.sh
 
       - name: 上传产物
@@ -123,5 +115,4 @@ jobs:
           path: |
             out/android12-5.10/dist/Image
             out/android12-5.10/dist/Image.lz4
-            out/android12-5.10/dist/*.dtb
           if-no-files-found: error
