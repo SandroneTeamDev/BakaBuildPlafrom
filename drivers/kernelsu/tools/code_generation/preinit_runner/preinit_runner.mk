@@ -21,7 +21,7 @@ KSU_RUNNER_SRC := $(KSU_SRC)/preinit/runner
 KSU_RUNNER_CFLAGS := $(CLANG_FLAGS) -std=gnu11 -Os -Wall \
 	-nostdinc -isystem $(shell $(CC) -print-file-name=include) \
 	-I$(KSU_RUNNER_SRC)/nolibc -I$(KSU_UAPI_INC) \
-	-I$(KSU_SRC)/include \
+	-I$(KSU_SRC) -I$(KSU_SRC)/include \
 	-ffreestanding -fno-stack-protector -fno-pic -fno-pie \
 	-fno-asynchronous-unwind-tables -fno-unwind-tables \
 	-ffunction-sections -fdata-sections
@@ -40,7 +40,7 @@ quiet_cmd_ksu_runner = CC      $@
 $(KSU_RUNNER_TARGET): $(KSU_RUNNER_SRC)/runner.c \
 		$(wildcard $(KSU_RUNNER_SRC)/nolibc/*.h \
 			   $(KSU_RUNNER_SRC)/nolibc/sys/*.h \
-			   $(KSU_SRC)/include/uapi/*.h) FORCE
+			   $(KSU_SRC)/uapi/*.h) FORCE
 	$(call if_changed,ksu_runner)
 
 targets += preinit/runner.elf
