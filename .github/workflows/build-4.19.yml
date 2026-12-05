@@ -29,10 +29,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            git curl ccache p7zip-full dwarves flex bison gperf build-essential \
+            git curl ccache p7zip-full flex bison gperf build-essential \
             libssl-dev libelf-dev bc xz-utils lz4 zstd device-tree-compiler \
             python3 unzip wget patch rsync schedtool
-          pahole --version
           7za i | head -n 3
 
       - name: 克隆源码
@@ -41,6 +40,29 @@ jobs:
           git clone --depth=1 -b "$KERNEL_BRANCH" \
             https://github.com/SandroneTeamDev/BakaBuildPlafrom.git .
           git log --oneline -3
+
+      - name: 处理 pahole
+        run: |
+          set -euo pipefail
+          # 优先安装源码仓库 packs/ 里自带的 deb 包（版本锁定 1.31）
+          if [ -d packs ] && compgen -G 'packs/*.deb' > /dev/null; then
+            echo "=== 从 packs/ 安装 pahole 及其依赖 ==="
+            sudo apt-get install -y ./packs/libbpf1_*.deb ./packs/libdwarves1_*.deb || true
+            sudo apt-get install -y ./packs/pahole_*.deb || true
+          fi
+          # 兜底：apt 安装 dwarves（ubuntu-24.04 自带 pahole）
+          if ! command -v pahole >/dev/null 2>&1; then
+            echo "=== pahole 未就位，回退 apt 安装 dwarves ==="
+            sudo apt-get install -y dwarves
+          fi
+          # 强校验：必须可执行且版本 >= 1.13（link-vmlinux.sh 要求）
+          command -v pahole
+          PAHOLE_VER="$(pahole --version | sed -E 's/v([0-9]+)\.([0-9]+)/\1\2/')"
+          echo "pahole version: $(pahole --version) (code ${PAHOLE_VER})"
+          if [ "$PAHOLE_VER" -lt 113 ]; then
+            echo "pahole 版本过低，需要 >= v1.13"
+            exit 1
+          fi
 
       - name: 缓存工具链
         uses: actions/cache@v4
