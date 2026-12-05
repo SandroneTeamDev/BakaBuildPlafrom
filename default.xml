@@ -13,7 +13,7 @@
   <project name="BakaBuildPlafrom" path="kernel/6.12-odin"      revision="gki2-odin-6.12" />
   <project name="BakaBuildPlafrom" path="kernel/5.10-EOL"       revision="kernel-5.10-EOL" />
   <project name="BakaBuildPlafrom" path="kernel/4.19-OPlusLTS"  revision="kernel-4.19-OPlusLTS" />
-  <project name="BakaBuildPlafrom" path="kernel/6.6-earth" revision="bringup-6.6-earth" />
+  <!--project name="BakaBuildPlafrom" path="kernel/6.6-earth" revision="bringup-6.6-earth" />
   <project name="BakaBuildPlafrom" path="kernel/5.10-earth" revision="gki2-earth-5.10" />
 
   
@@ -23,6 +23,6 @@
   
   <!-- === ROM 源码树 (LineageOS) === -->
   <project name="BakaBuildPlafrom" path="devicetree/lineage-23-opd2101" revision="LineageOSTree-23-opd2101" />
-  <project name="BakaBuildPlafrom" path="devicetree/lineage-23-daimier" revision="LineageOSTree-23-daimier" />
+  <project name="BakaBuildPlafrom" path="devicetree/lineage-23-daimier" revision="LineageOSTree-24-daimier" />
   
 </manifest>
