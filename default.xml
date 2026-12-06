@@ -8,8 +8,7 @@
 
   <!-- === 内核相关 (Kernel) === -->
   <project name="BakaBuildPlafrom" path="kernel/6.12-lisa"      revision="bringup-6.12-lisa" />
-  <project name="BakaBuildPlafrom" path="kernel/7.3-odin"      revision="bringup-7.3-odin" />
-  <project name="BakaBuildPlafrom" path="kernel/6.12-daimier"   revision="bringup-6.12-daimier" />
+  <project name="BakaBuildPlafrom" path="kernel/7.3-odin"       revision="bringup-7.3-odin" />
   <project name="BakaBuildPlafrom" path="kernel/6.12-odin"      revision="gki2-odin-6.12" />
   <project name="BakaBuildPlafrom" path="kernel/5.10-EOL"       revision="kernel-5.10-EOL" />
   <project name="BakaBuildPlafrom" path="kernel/4.19-OPlusLTS"  revision="kernel-4.19-OPlusLTS" />
@@ -18,11 +17,11 @@
 
   
   <!-- === 设备树与恢复 (Device Tree / TWRP) === -->
-  <project name="BakaBuildPlafrom" path="recovery/opd2101-twrp"  revision="TWRP-tree-opd2101" />
+  <project name="BakaBuildPlafrom" path="recovery/OPD2101-twrp"  revision="TWRP-tree-OPD2101" />
   <project name="BakaBuildPlafrom" path="recovery/daimier-skyward"  revision="skyward-daumier" />
   
   <!-- === ROM 源码树 (LineageOS) === -->
-  <project name="BakaBuildPlafrom" path="devicetree/lineage-23-opd2101" revision="LineageOSTree-23-opd2101" />
-  <project name="BakaBuildPlafrom" path="devicetree/lineage-23-daimier" revision="LineageOSTree-24-daimier" />
+  <project name="BakaBuildPlafrom" path="devicetree/device-23-OPD2101" revision="device-23-OPD2101" />
+  <project name="BakaBuildPlafrom" path="devicetree/device-24-daimier" revision="device-24-daumier" />
   
 </manifest>
