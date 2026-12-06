@@ -1,4 +1,4 @@
-name: 构建 4.19-OPlusLTS 
+name: 构建 kernel-4.19-OPlusLTS 
 
 on:
   workflow_dispatch:
