@@ -1,4 +1,4 @@
-name: Build Kernel for Xiaomi Pad 6 Pro (liuqin)
+name: 构建 Kernel-6.6 for Xiaomi Pad 6 Pro (liuqin)
 
 on:
   workflow_dispatch:
