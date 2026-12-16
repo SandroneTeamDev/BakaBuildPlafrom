@@ -33,7 +33,7 @@ jobs:
       - name: 安装 payload-dumper-rust
         run: |
           bash <(curl -sSL "https://raw.githubusercontent.com/rhythmcache/payload-dumper-rust/main/scripts/install.sh")
-          payload_dumper --version
+          echo "$HOME/.extra/bin" >> $GITHUB_PATH   # 关键：让后续步骤能找到 payload_dumper
 
       # 4. 在线提取 Stock 镜像
       - name: 在线提取 Stock 镜像
