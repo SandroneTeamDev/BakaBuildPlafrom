@@ -1,0 +1,34 @@
+name: Upload Daumier Lineage23 vendor archive
+
+on:
+  push:
+    tags:
+      - 'vendor-daumier-lineage23'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch vendor archive from CNB
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --filter=blob:none --no-checkout \
+            https://cnb.cool/KMnO4-Team/build.git /tmp/cnb_build
+          cd /tmp/cnb_build
+          git sparse-checkout init --cone
+          git sparse-checkout set vendor_xiaomi_daumier_lineage23.tar.gz
+          git checkout
+          cp vendor_xiaomi_daumier_lineage23.tar.gz "$GITHUB_WORKSPACE/"
+
+      - name: Create release and upload archive
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: vendor_xiaomi_daumier_lineage23
+          body: |
+            Auto-uploaded from cnb.cool/KMnO4-Team/build@main.
+            SHA-256: c4e092c04c54ae6bd0c4f400faef8765b161d89679fd30cd2d0cb09314888d3b
+          files: vendor_xiaomi_daumier_lineage23.tar.gz
